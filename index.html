@@ -19,7 +19,36 @@
     <script src="app.js" defer></script>
   </head>
   <body data-language="spanish">
-    <div class="app-shell">
+    <section class="login-gate" id="login-gate" aria-labelledby="login-title">
+      <form class="login-card" id="login-form">
+        <div class="login-mascot" aria-hidden="true">✦</div>
+        <a class="brand login-brand" href="#" aria-label="Lingua">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>lingua<span class="brand-period">.</span></span>
+        </a>
+        <p class="login-eyebrow">YOUR NEXT ADVENTURE IS WAITING</p>
+        <h1 class="login-title" id="login-title">Welcome back,<br /><span>explorer!</span></h1>
+        <p class="login-intro">Log in first, then pick a language and start exploring.</p>
+        <label class="login-field">
+          <span>Username</span>
+          <input id="login-username" name="username" type="text" autocomplete="username" placeholder="Your username" required />
+        </label>
+        <label class="login-field">
+          <span>Password</span>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required />
+        </label>
+        <div class="demo-credentials">
+          <span class="demo-label">DEMO ACCOUNT</span>
+          <span>Username <strong>linggua</strong></span>
+          <span>Password <strong>admin</strong></span>
+        </div>
+        <button class="login-submit" type="submit">Log in <span aria-hidden="true">→</span></button>
+        <p class="login-error" id="login-error" role="alert" aria-live="assertive"></p>
+        <p class="login-footnote">This is a demo sign-in. Your password is checked in this page only and is never saved or sent.</p>
+      </form>
+    </section>
+
+    <div class="app-shell" id="app-shell" hidden inert aria-hidden="true">
       <aside class="sidebar" aria-label="Main navigation">
         <a class="brand" href="#" aria-label="Lingua home">
           <span class="brand-mark" aria-hidden="true">✦</span>
@@ -49,10 +78,10 @@
           <div class="streak-card">
             <span class="streak-emoji" aria-hidden="true">🔥</span>
             <div>
-              <strong>3 day streak</strong>
-              <span>You're on a roll!</span>
+              <strong>Practice streak</strong>
+              <span>Correct words in a row</span>
             </div>
-            <span class="streak-number">3</span>
+            <span class="streak-number" id="sidebar-word-streak">0</span>
           </div>
           <button class="profile-button" aria-label="Your profile">
             <span class="avatar">✦</span>
@@ -66,7 +95,7 @@
         <header class="topbar">
           <div class="breadcrumb"><span>My learning</span><span class="crumb-slash">/</span><strong id="breadcrumb-language">Spanish</strong></div>
           <div class="topbar-right">
-            <span class="weekly-goal"><span aria-hidden="true">✳</span> Weekly goal <strong>4/5 days</strong></span>
+            <span class="experience-pill"><span aria-hidden="true">⭐</span> <strong id="total-xp">0 XP</strong></span>
             <div class="language-picker" id="language-picker">
               <button
                 class="language-trigger"
@@ -130,14 +159,14 @@
 
               <div class="lesson-meta">
                 <span><span class="meta-icon" aria-hidden="true">◷</span> 5 min</span>
-                <span><span class="meta-icon difficulty-dot" aria-hidden="true">●</span> Beginner</span>
-                <span><span class="meta-icon" aria-hidden="true">✦</span> +20 XP</span>
-                <span class="exercise-counter" id="exercise-counter">1 / 2</span>
+                <span><span class="meta-icon difficulty-dot" aria-hidden="true">●</span> <span id="challenge-level">Warm-up</span></span>
+                <span><span class="meta-icon" aria-hidden="true">✦</span> <span id="lesson-xp">0 / 35 XP</span></span>
+                <span class="exercise-counter" id="exercise-counter">1 / 5</span>
               </div>
 
               <div class="lesson-divider"></div>
               <div class="exercise-heading">
-                <div><span class="exercise-step" id="exercise-step">01</span><span class="exercise-label">BUILD THE SENTENCE</span></div>
+                <div><span class="exercise-step" id="exercise-step">01</span><span class="exercise-label" id="challenge-label">BUILD THE SENTENCE</span></div>
                 <button class="hint-button" id="hint-button"><span aria-hidden="true">✧</span> Get a clue!</button>
               </div>
               <p class="instruction" id="instruction">Tap the next word to move along the path!</p>
@@ -152,22 +181,21 @@
                 <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
               </div>
               <div class="lesson-footer">
-                <span class="keyboard-hint">Every word is a little win! <span aria-hidden="true">★</span></span>
+                <div class="footer-hints">
+                  <span class="keyboard-hint">Every word is a little win! <span aria-hidden="true">★</span></span>
+                  <span class="word-streak"><span aria-hidden="true">🔥</span> <strong id="answer-streak">0</strong> word streak</span>
+                </div>
                 <button class="skip-button" id="skip-button">Take a break <span aria-hidden="true">→</span></button>
               </div>
             </article>
 
             <aside class="journey-card">
               <div class="journey-heading"><div><p class="unit-label">YOUR JOURNEY</p><h3>One step at a time.</h3></div><span class="journey-stamp" aria-hidden="true">✳</span></div>
-              <div class="journey-progress-copy"><span>UNIT 02 PROGRESS</span><strong id="unit-progress-label">2 of 6 lessons</strong></div>
+              <div class="journey-progress-copy"><span>CHALLENGE PATH</span><strong id="unit-progress-label">0 of 5 challenges</strong></div>
               <div class="progress-track"><span id="unit-progress-bar"></span></div>
               <div class="journey-map">
                 <div class="map-line"></div>
-                <div class="map-stop completed"><span class="map-node">✓</span><div><strong>Hola, mundo</strong><small>First words · completed</small></div><span class="map-status">✓</span></div>
-                <div class="map-stop completed"><span class="map-node">✓</span><div><strong>Getting around</strong><small>On the move · completed</small></div><span class="map-status">✓</span></div>
-                <div class="map-stop current"><span class="map-node"><span></span></span><div><strong>A morning in Madrid</strong><small>You're here · 5 min</small></div><span class="map-current">NOW</span></div>
-                <div class="map-stop upcoming"><span class="map-node"><span></span></span><div><strong>Order like a local</strong><small>At the café · 6 min</small></div><span class="map-lock">○</span></div>
-                <div class="map-stop upcoming"><span class="map-node"><span></span></span><div><strong>Little conversations</strong><small>Meeting people · 5 min</small><span class="map-lock">○</span></div></div>
+                <div class="journey-stops" id="journey-stops"></div>
               </div>
               <button class="map-button" id="map-button">See your learning path <span aria-hidden="true">↗</span></button>
             </aside>
@@ -178,30 +206,15 @@
     </div>
 
     <dialog class="account-dialog" id="account-dialog" aria-labelledby="account-title">
-      <form class="account-form" id="account-form">
+      <div class="account-form">
         <button class="dialog-close" type="button" aria-label="Close sign in">×</button>
         <div class="account-mascot" aria-hidden="true">✦</div>
         <p class="account-eyebrow">YOUR LITTLE CORNER OF THE WORLD</p>
-        <h2 id="account-title">Welcome, explorer!</h2>
-        <p class="account-intro" id="account-intro">Sign in to keep your learning progress together.</p>
-        <label class="account-field name-field" id="name-field" hidden>
-          <span>Your name</span>
-          <input id="account-name" name="name" type="text" autocomplete="name" placeholder="What should we call you?" />
-        </label>
-        <label class="account-field" id="email-field">
-          <span>Email address</span>
-          <input id="account-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
-        </label>
-        <label class="account-field" id="password-field">
-          <span>Password</span>
-          <input id="account-password" name="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" minlength="8" required />
-        </label>
-        <p class="prototype-note"><strong>Friendly demo note:</strong> This prototype saves your name and email on this device only. It is not connected to a secure account service and does not send your password anywhere.</p>
-        <button class="account-submit" type="submit" id="account-submit">Sign in</button>
-        <button class="account-switch" type="button" id="account-switch">New here? Create an account</button>
-        <button class="account-signout" type="button" id="account-signout" hidden>Sign out</button>
-        <p class="account-status" id="account-status" role="status" aria-live="polite"></p>
-      </form>
+        <h2 id="account-title">You're signed in!</h2>
+        <p class="account-intro">Demo learner <strong>linggua</strong> is signed in for this visit.</p>
+        <p class="prototype-note"><strong>Demo account:</strong> Sign-in is only a local page gate, not real account security.</p>
+        <button class="account-signout" type="button" id="account-signout">Log out</button>
+      </div>
     </dialog>
     <div class="sparkle-layer" aria-hidden="true"></div>
   </body>

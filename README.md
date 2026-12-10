@@ -12,8 +12,9 @@ Open `index.html` in a browser. No build step or dependencies are required.
 - Open the language menu with a click or keyboard arrows; each language has its own colors and transition.
 - Pick the correct word to move forward along the sentence path.
 - Use **Get a clue!** for a hint, or **Take a break** if you want to pause.
-- Finish a sentence to unlock the next one.
+- Complete five challenges per language, with longer sentences as you progress.
+- Earn XP for correct words and a perfect-challenge bonus; watch your streak and path progress update.
 
 The larger, playful interface adapts to smaller screens, with the language picker moved into the mobile header for easier access.
 
-Use the profile button (or the account icon on a small screen) to open the sign-in/create-account demo. It stores only the display name and email in the current browser; it is not connected to a real authentication service, and passwords are not sent or stored.
+The learning app is hidden until you log in. For this front-end demo, use username `linggua` and password `admin`; the check runs in the page only and does not send or store the password. This is a visual gate, not production authentication.

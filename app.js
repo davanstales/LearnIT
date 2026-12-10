@@ -5,6 +5,7 @@ const lessons = {
     title: "A morning in Madrid",
     unit: "UNIT 02",
     chapter: "THE LITTLE THINGS",
+    challengeTitles: ["Order a coffee", "Find the plaza", "Meet the park dog", "Talk about the weather", "Find the train station"],
     sentences: [
       {
         words: [
@@ -26,6 +27,37 @@ const lessons = {
         ],
         translation: "The square is very close.",
       },
+      {
+        words: [
+          { answer: "El", choices: ["El", "La", "Un"], hint: "The masculine word for “the”." },
+          { answer: "perro", choices: ["perro", "gato", "niño"], hint: "A friendly animal that barks." },
+          { answer: "juega", choices: ["juega", "duerme", "come"], hint: "This means “plays”." },
+          { answer: "en", choices: ["en", "con", "por"], hint: "This little word means “in” or “at”." },
+          { answer: "el", choices: ["el", "la", "un"], hint: "Use the masculine word for “the”." },
+          { answer: "parque.", choices: ["parque.", "café.", "tren."], hint: "A green place to play outside." },
+        ],
+        translation: "The dog plays in the park.",
+      },
+      {
+        words: [
+          { answer: "Hoy", choices: ["Hoy", "Ayer", "Mañana"], hint: "This means “today”." },
+          { answer: "hace", choices: ["hace", "tiene", "está"], hint: "Use this verb to talk about the weather." },
+          { answer: "mucho", choices: ["mucho", "poco", "nunca"], hint: "This means “a lot” or “much”." },
+          { answer: "sol.", choices: ["sol.", "lluvia.", "viento."], hint: "The bright star in the daytime sky." },
+        ],
+        translation: "It is very sunny today.",
+      },
+      {
+        words: [
+          { answer: "¿Dónde", choices: ["¿Dónde", "¿Cuándo", "¿Quién"], hint: "This question word means “where”." },
+          { answer: "está", choices: ["está", "tiene", "hace"], hint: "Use this to ask where something is." },
+          { answer: "la", choices: ["la", "el", "un"], hint: "The feminine word for “the”." },
+          { answer: "estación", choices: ["estación", "plaza", "tienda"], hint: "A place where trains arrive and leave." },
+          { answer: "de", choices: ["de", "con", "en"], hint: "This little word means “of” or “from”." },
+          { answer: "tren?", choices: ["tren?", "parque?", "café?"], hint: "This vehicle travels on railway tracks." },
+        ],
+        translation: "Where is the train station?",
+      },
     ],
   },
   french: {
@@ -34,6 +66,7 @@ const lessons = {
     title: "A morning in Paris",
     unit: "UNIT 01",
     chapter: "A NEW BEGINNING",
+    challengeTitles: ["Order a coffee", "Find the town square", "Meet the park dog", "Talk about the weather", "Find the train station"],
     sentences: [
       {
         words: [
@@ -57,6 +90,40 @@ const lessons = {
         ],
         translation: "The square is very close.",
       },
+      {
+        words: [
+          { answer: "Le", choices: ["Le", "La", "Un"], hint: "The masculine word for “the”." },
+          { answer: "chien", choices: ["chien", "chat", "garçon"], hint: "A friendly animal that barks." },
+          { answer: "joue", choices: ["joue", "dort", "mange"], hint: "This means “plays”." },
+          { answer: "dans", choices: ["dans", "avec", "sur"], hint: "This means “in” or “inside”." },
+          { answer: "le", choices: ["le", "la", "un"], hint: "Use the masculine word for “the”." },
+          { answer: "parc.", choices: ["parc.", "café.", "train."], hint: "A green place to play outside." },
+        ],
+        translation: "The dog plays in the park.",
+      },
+      {
+        words: [
+          { answer: "Aujourd'hui,", choices: ["Aujourd'hui,", "Hier,", "Demain,"], hint: "This means “today”." },
+          { answer: "il", choices: ["il", "elle", "nous"], hint: "This means “it” in this weather phrase." },
+          { answer: "fait", choices: ["fait", "a", "est"], hint: "Use this verb to talk about the weather." },
+          { answer: "très", choices: ["très", "peu", "jamais"], hint: "This word means “very”." },
+          { answer: "beau.", choices: ["beau.", "froid.", "pluvieux."], hint: "A nice, sunny day can be described this way." },
+        ],
+        translation: "The weather is very nice today.",
+      },
+      {
+        words: [
+          { answer: "Où", choices: ["Où", "Quand", "Qui"], hint: "This question word means “where”." },
+          { answer: "se", choices: ["se", "me", "te"], hint: "This small word goes with “trouve”." },
+          { answer: "trouve", choices: ["trouve", "parle", "mange"], hint: "Together with “se,” this asks where something is." },
+          { answer: "la", choices: ["la", "le", "un"], hint: "The feminine word for “the”." },
+          { answer: "gare,", choices: ["gare,", "place,", "école,"], hint: "A place where trains arrive and leave." },
+          { answer: "s'il", choices: ["s'il", "oui", "très"], hint: "The first part of a polite phrase." },
+          { answer: "vous", choices: ["vous", "merci", "bonjour"], hint: "The middle word in “s'il vous plaît”." },
+          { answer: "plaît?", choices: ["plaît?", "non?", "salut?"], hint: "The last word in “s'il vous plaît”." },
+        ],
+        translation: "Where is the train station, please?",
+      },
     ],
   },
   german: {
@@ -65,6 +132,7 @@ const lessons = {
     title: "A morning in Berlin",
     unit: "UNIT 01",
     chapter: "A NEW BEGINNING",
+    challengeTitles: ["Order a coffee", "Find the park", "Meet the park dog", "Talk about the weather", "Find the train station"],
     sentences: [
       {
         words: [
@@ -86,6 +154,35 @@ const lessons = {
         ],
         translation: "The park is very close.",
       },
+      {
+        words: [
+          { answer: "Der", choices: ["Der", "Die", "Ein"], hint: "The masculine word for “the”." },
+          { answer: "Hund", choices: ["Hund", "Katze", "Vogel"], hint: "A friendly animal that barks." },
+          { answer: "spielt", choices: ["spielt", "schläft", "isst"], hint: "This means “plays”." },
+          { answer: "im", choices: ["im", "am", "mit"], hint: "A short way to say “in the”." },
+          { answer: "Park.", choices: ["Park.", "Haus.", "Zug."], hint: "A green place to play outside." },
+        ],
+        translation: "The dog plays in the park.",
+      },
+      {
+        words: [
+          { answer: "Heute", choices: ["Heute", "Gestern", "Morgen"], hint: "This means “today”." },
+          { answer: "scheint", choices: ["scheint", "regnet", "schneit"], hint: "The sun does this in the sky." },
+          { answer: "die", choices: ["die", "der", "das"], hint: "The feminine word for “the”." },
+          { answer: "Sonne.", choices: ["Sonne.", "Wolke.", "Nacht."], hint: "The bright star in the daytime sky." },
+        ],
+        translation: "The sun is shining today.",
+      },
+      {
+        words: [
+          { answer: "Wo", choices: ["Wo", "Wann", "Wer"], hint: "This question word means “where”." },
+          { answer: "ist", choices: ["ist", "hat", "macht"], hint: "This means “is”." },
+          { answer: "der", choices: ["der", "die", "das"], hint: "The masculine word for “the”." },
+          { answer: "Bahnhof,", choices: ["Bahnhof,", "Park,", "Laden,"], hint: "A place where trains arrive and leave." },
+          { answer: "bitte?", choices: ["bitte?", "danke?", "hallo?"], hint: "This polite word means “please”." },
+        ],
+        translation: "Where is the train station, please?",
+      },
     ],
   },
   italian: {
@@ -94,6 +191,7 @@ const lessons = {
     title: "A morning in Rome",
     unit: "UNIT 01",
     chapter: "A NEW BEGINNING",
+    challengeTitles: ["Order a coffee", "Find the town square", "Meet the park dog", "Talk about the weather", "Find the train station"],
     sentences: [
       {
         words: [
@@ -115,6 +213,35 @@ const lessons = {
         ],
         translation: "The square is very close.",
       },
+      {
+        words: [
+          { answer: "Il", choices: ["Il", "La", "Un"], hint: "The masculine word for “the”." },
+          { answer: "cane", choices: ["cane", "gatto", "bimbo"], hint: "A friendly animal that barks." },
+          { answer: "gioca", choices: ["gioca", "dorme", "mangia"], hint: "This means “plays”." },
+          { answer: "nel", choices: ["nel", "con", "sul"], hint: "A short way to say “in the”." },
+          { answer: "parco.", choices: ["parco.", "bar.", "treno."], hint: "A green place to play outside." },
+        ],
+        translation: "The dog plays in the park.",
+      },
+      {
+        words: [
+          { answer: "Oggi", choices: ["Oggi", "Ieri", "Domani"], hint: "This means “today”." },
+          { answer: "c'è", choices: ["c'è", "ha", "sono"], hint: "This phrase means “there is”." },
+          { answer: "il", choices: ["il", "la", "un"], hint: "The masculine word for “the”." },
+          { answer: "sole.", choices: ["sole.", "vento.", "mare."], hint: "The bright star in the daytime sky." },
+        ],
+        translation: "There is sunshine today.",
+      },
+      {
+        words: [
+          { answer: "Dov'è", choices: ["Dov'è", "Quando", "Chi"], hint: "This question means “where is”." },
+          { answer: "la", choices: ["la", "il", "un"], hint: "The feminine word for “the”." },
+          { answer: "stazione,", choices: ["stazione,", "piazza,", "scuola,"], hint: "A place where trains arrive and leave." },
+          { answer: "per", choices: ["per", "con", "da"], hint: "The first part of a polite phrase." },
+          { answer: "favore?", choices: ["favore?", "grazie?", "ciao?"], hint: "The last part of “per favore”." },
+        ],
+        translation: "Where is the station, please?",
+      },
     ],
   },
   portuguese: {
@@ -123,6 +250,7 @@ const lessons = {
     title: "A morning in Lisbon",
     unit: "UNIT 01",
     chapter: "A NEW BEGINNING",
+    challengeTitles: ["Order a coffee", "Find the town square", "Meet the park dog", "Talk about the weather", "Find the train station"],
     sentences: [
       {
         words: [
@@ -145,6 +273,36 @@ const lessons = {
         ],
         translation: "The square is very close.",
       },
+      {
+        words: [
+          { answer: "O", choices: ["O", "A", "Um"], hint: "The masculine word for “the”." },
+          { answer: "cão", choices: ["cão", "gato", "menino"], hint: "A friendly animal that barks." },
+          { answer: "brinca", choices: ["brinca", "dorme", "come"], hint: "This means “plays”." },
+          { answer: "no", choices: ["no", "com", "por"], hint: "A short way to say “in the”." },
+          { answer: "parque.", choices: ["parque.", "café.", "trem."], hint: "A green place to play outside." },
+        ],
+        translation: "The dog plays in the park.",
+      },
+      {
+        words: [
+          { answer: "Hoje", choices: ["Hoje", "Ontem", "Amanhã"], hint: "This means “today”." },
+          { answer: "faz", choices: ["faz", "tem", "está"], hint: "Use this verb to talk about the weather." },
+          { answer: "muito", choices: ["muito", "pouco", "nunca"], hint: "This word means “very” or “a lot”." },
+          { answer: "sol.", choices: ["sol.", "chuva.", "vento."], hint: "The bright star in the daytime sky." },
+        ],
+        translation: "It is very sunny today.",
+      },
+      {
+        words: [
+          { answer: "Onde", choices: ["Onde", "Quando", "Quem"], hint: "This question word means “where”." },
+          { answer: "fica", choices: ["fica", "tem", "faz"], hint: "This means “is located”." },
+          { answer: "a", choices: ["a", "o", "um"], hint: "The feminine word for “the”." },
+          { answer: "estação,", choices: ["estação,", "praça,", "escola,"], hint: "A place where trains arrive and leave." },
+          { answer: "por", choices: ["por", "para", "com"], hint: "The first part of a polite phrase." },
+          { answer: "favor?", choices: ["favor?", "obrigado?", "olá?"], hint: "The last part of “por favor”." },
+        ],
+        translation: "Where is the station, please?",
+      },
     ],
   },
   japanese: {
@@ -153,6 +311,7 @@ const lessons = {
     title: "A morning in Tokyo",
     unit: "UNIT 01",
     chapter: "FIRST IMPRESSIONS",
+    challengeTitles: ["Order a coffee", "Find the station", "Meet the park dog", "Talk about the weather", "Find your way"],
     sentences: [
       {
         words: [
@@ -171,6 +330,31 @@ const lessons = {
         ],
         translation: "Where is the station?",
       },
+      {
+        words: [
+          { answer: "いぬが", choices: ["いぬが", "ねこが", "とりが"], hint: "This means “the dog” as the subject." },
+          { answer: "公園で", choices: ["公園で", "学校で", "家で"], hint: "This means “in the park”." },
+          { answer: "あそびます。", choices: ["あそびます。", "ねます。", "たべます。"], hint: "This polite verb means “plays”." },
+        ],
+        translation: "The dog plays in the park.",
+      },
+      {
+        words: [
+          { answer: "今日は", choices: ["今日は", "昨日は", "明日は"], hint: "This means “today” as the topic." },
+          { answer: "とても", choices: ["とても", "少し", "まだ"], hint: "This word means “very”." },
+          { answer: "いい", choices: ["いい", "悪い", "寒い"], hint: "This means “good”." },
+          { answer: "天気です。", choices: ["天気です。", "駅です。", "店です。"], hint: "This means “weather”." },
+        ],
+        translation: "The weather is very nice today.",
+      },
+      {
+        words: [
+          { answer: "駅は", choices: ["駅は", "店は", "家は"], hint: "This means “the station” as the topic." },
+          { answer: "どこ", choices: ["どこ", "いつ", "だれ"], hint: "This question word means “where”." },
+          { answer: "ですか？", choices: ["ですか？", "ですね。", "でした。"], hint: "This makes the sentence a polite question." },
+        ],
+        translation: "Where is the station?",
+      },
     ],
   },
   korean: {
@@ -179,6 +363,7 @@ const lessons = {
     title: "A morning in Seoul",
     unit: "UNIT 01",
     chapter: "FIRST IMPRESSIONS",
+    challengeTitles: ["Order a coffee", "Find the restroom", "Meet the park dog", "Talk about the weather", "Find your way"],
     sentences: [
       {
         words: [
@@ -194,6 +379,30 @@ const lessons = {
         ],
         translation: "Where is the restroom?",
       },
+      {
+        words: [
+          { answer: "강아지가", choices: ["강아지가", "고양이가", "새가"], hint: "This means “the puppy” as the subject." },
+          { answer: "공원에서", choices: ["공원에서", "학교에서", "집에서"], hint: "This means “in the park”." },
+          { answer: "놀아요.", choices: ["놀아요.", "자요.", "먹어요."], hint: "This polite verb means “plays”." },
+        ],
+        translation: "The puppy plays in the park.",
+      },
+      {
+        words: [
+          { answer: "오늘은", choices: ["오늘은", "어제는", "내일은"], hint: "This means “today” as the topic." },
+          { answer: "날씨가", choices: ["날씨가", "음식이", "기차가"], hint: "This means “the weather”." },
+          { answer: "아주", choices: ["아주", "조금", "아직"], hint: "This word means “very”." },
+          { answer: "좋아요.", choices: ["좋아요.", "멀어요.", "작아요."], hint: "This means “is good”." },
+        ],
+        translation: "The weather is very nice today.",
+      },
+      {
+        words: [
+          { answer: "왼쪽으로", choices: ["왼쪽으로", "오른쪽으로", "앞으로"], hint: "This means “to the left”." },
+          { answer: "가세요.", choices: ["가세요.", "오세요.", "보세요."], hint: "This polite word means “please go”." },
+        ],
+        translation: "Please go to the left.",
+      },
     ],
   },
   mandarin: {
@@ -202,6 +411,7 @@ const lessons = {
     title: "A morning in Beijing",
     unit: "UNIT 01",
     chapter: "FIRST IMPRESSIONS",
+    challengeTitles: ["Order a coffee", "Find the train station", "Meet the park dog", "Talk about the weather", "Find your way"],
     sentences: [
       {
         words: [
@@ -219,6 +429,33 @@ const lessons = {
           { answer: "哪里？", choices: ["哪里？", "什么？", "谁？"], hint: "This means “where?”" },
         ],
         translation: "Where is the train station?",
+      },
+      {
+        words: [
+          { answer: "小狗", choices: ["小狗", "小猫", "小鸟"], hint: "This means “puppy” or “little dog”." },
+          { answer: "在", choices: ["在", "有", "是"], hint: "This word means “in” or “at”." },
+          { answer: "公园里", choices: ["公园里", "学校里", "家里"], hint: "This means “inside the park”." },
+          { answer: "玩。", choices: ["玩。", "睡。", "吃。"], hint: "This means “play”." },
+        ],
+        translation: "The puppy plays in the park.",
+      },
+      {
+        words: [
+          { answer: "今天", choices: ["今天", "昨天", "明天"], hint: "This means “today”." },
+          { answer: "天气", choices: ["天气", "学校", "朋友"], hint: "This means “weather”." },
+          { answer: "很", choices: ["很", "不", "也"], hint: "This word means “very”." },
+          { answer: "好。", choices: ["好。", "远。", "冷。"], hint: "This means “good” or “nice”." },
+        ],
+        translation: "The weather is very nice today.",
+      },
+      {
+        words: [
+          { answer: "请问，", choices: ["请问，", "你好，", "谢谢，"], hint: "A polite way to begin asking a question." },
+          { answer: "地铁站", choices: ["地铁站", "公园", "餐厅"], hint: "This means “subway station”." },
+          { answer: "在", choices: ["在", "有", "是"], hint: "This word means “is located”." },
+          { answer: "哪里？", choices: ["哪里？", "什么？", "谁？"], hint: "This question word means “where?”" },
+        ],
+        translation: "Excuse me, where is the subway station?",
       },
     ],
   },
@@ -244,22 +481,24 @@ const hintBox = document.querySelector("#hint-box");
 const instruction = document.querySelector("#instruction");
 const unitProgressLabel = document.querySelector("#unit-progress-label");
 const unitProgressBar = document.querySelector("#unit-progress-bar");
+const journeyStops = document.querySelector("#journey-stops");
+const challengeLabel = document.querySelector("#challenge-label");
+const challengeLevel = document.querySelector("#challenge-level");
+const lessonXp = document.querySelector("#lesson-xp");
+const totalXpDisplay = document.querySelector("#total-xp");
+const answerStreak = document.querySelector("#answer-streak");
+const sidebarWordStreak = document.querySelector("#sidebar-word-streak");
 const skipButton = document.querySelector("#skip-button");
-const profileButton = document.querySelector(".profile-button");
+const appShell = document.querySelector("#app-shell");
+const loginGate = document.querySelector("#login-gate");
+const loginForm = document.querySelector("#login-form");
+const loginCard = document.querySelector(".login-card");
+const loginUsername = document.querySelector("#login-username");
+const loginPassword = document.querySelector("#login-password");
+const loginSubmit = document.querySelector(".login-submit");
+const loginError = document.querySelector("#login-error");
 const accountDialog = document.querySelector("#account-dialog");
-const accountForm = document.querySelector("#account-form");
-const accountTitle = document.querySelector("#account-title");
-const accountIntro = document.querySelector("#account-intro");
-const nameField = document.querySelector("#name-field");
-const emailField = document.querySelector("#email-field");
-const passwordField = document.querySelector("#password-field");
-const accountName = document.querySelector("#account-name");
-const accountEmail = document.querySelector("#account-email");
-const accountPassword = document.querySelector("#account-password");
-const accountSubmit = document.querySelector("#account-submit");
-const accountSwitch = document.querySelector("#account-switch");
 const accountSignOut = document.querySelector("#account-signout");
-const accountStatus = document.querySelector("#account-status");
 const sparkleLayer = document.querySelector(".sparkle-layer");
 
 let languageKey = "spanish";
@@ -267,12 +506,20 @@ let sentenceIndex = 0;
 let wordIndex = 0;
 let correctAnswers = 0;
 let completedSentences = 0;
+const completedByLanguage = Object.fromEntries(
+  Object.keys(lessons).map((key) => [key, 0]),
+);
+const challengeLevels = ["Warm-up", "Path finder", "Word explorer", "Sentence builder", "Language star"];
+let totalXp = 0;
+let currentChallengeXp = 0;
+let correctStreak = 0;
+let challengeClean = true;
+let hintUsed = false;
 let locked = false;
 let toastTimer;
 let themeTimer;
-let accountMode = "signin";
-let savedProfile = null;
 let sparkleIndex = 0;
+let unlockTimer;
 
 function currentLanguage() {
   return lessons[languageKey];
@@ -296,12 +543,19 @@ function renderLesson() {
   breadcrumbLanguage.textContent = language.name;
   lessonTitle.textContent = language.title;
   unitLabel.innerHTML = `${language.unit} <span>·</span> ${language.chapter}`;
+  challengeLabel.textContent = language.challengeTitles[sentenceIndex];
+  challengeLevel.textContent = challengeLevels[sentenceIndex];
   exerciseCounter.textContent = `${sentenceIndex + 1} / ${language.sentences.length}`;
   exerciseStep.textContent = String(sentenceIndex + 1).padStart(2, "0");
   translation.textContent = sentence.translation;
+  lessonXp.textContent = `${currentChallengeXp} / ${sentence.words.length * 5 + 10} XP`;
+  totalXpDisplay.textContent = `${totalXp} XP`;
+  answerStreak.textContent = String(correctStreak);
+  sidebarWordStreak.textContent = String(correctStreak);
   wordProgress.textContent = sentenceComplete
     ? "SENTENCE COMPLETE"
     : `WORD ${wordIndex + 1} OF ${sentence.words.length}`;
+  renderJourney();
 
   sentenceTrack.replaceChildren();
   sentence.words.forEach((item, index) => {
@@ -345,31 +599,99 @@ function renderLesson() {
   locked = false;
 }
 
+function renderJourney() {
+  const language = currentLanguage();
+  const completed = completedByLanguage[languageKey];
+  unitProgressLabel.textContent = `${completed} of ${language.sentences.length} challenges`;
+  unitProgressBar.style.width = `${(completed / language.sentences.length) * 100}%`;
+  journeyStops.replaceChildren();
+
+  language.sentences.forEach((sentence, index) => {
+    const isComplete = index < completed;
+    const isCurrent = index === sentenceIndex && !isComplete;
+    const stop = document.createElement("div");
+    stop.className = `map-stop ${isComplete ? "completed" : isCurrent ? "current" : "upcoming"}`;
+
+    const node = document.createElement("span");
+    node.className = "map-node";
+    node.textContent = isComplete ? "✓" : String(index + 1);
+    const copy = document.createElement("div");
+    const title = document.createElement("strong");
+    title.textContent = language.challengeTitles[index];
+    const description = document.createElement("small");
+    description.textContent = isComplete
+      ? `${sentence.words.length} words · completed`
+      : isCurrent
+        ? `${sentence.words.length} words · you're here`
+        : `${sentence.words.length} words · up next`;
+    copy.append(title, description);
+    stop.append(node, copy);
+
+    if (isComplete) {
+      const status = document.createElement("span");
+      status.className = "map-status";
+      status.textContent = "✓";
+      stop.append(status);
+    } else if (isCurrent) {
+      const status = document.createElement("span");
+      status.className = "map-current";
+      status.textContent = "NOW";
+      stop.append(status);
+    } else {
+      const status = document.createElement("span");
+      status.className = "map-lock";
+      status.textContent = "○";
+      stop.append(status);
+    }
+
+    journeyStops.append(stop);
+  });
+}
+
+function updateChallengeScore(points) {
+  totalXp += points;
+  currentChallengeXp += points;
+  totalXpDisplay.textContent = `${totalXp} XP`;
+  lessonXp.textContent = `${currentChallengeXp} / ${currentSentence().words.length * 5 + 10} XP`;
+  answerStreak.textContent = String(correctStreak);
+  sidebarWordStreak.textContent = String(correctStreak);
+}
+
 function chooseWord(choice, button) {
   if (locked) return;
   const expected = currentSentence().words[wordIndex].answer;
   if (choice !== expected) {
+    challengeClean = false;
+    correctStreak = 0;
     button.classList.add("incorrect");
     button.disabled = true;
     feedback.className = "feedback";
     feedback.textContent = "Not quite — give it another try!";
+    answerStreak.textContent = "0";
+    sidebarWordStreak.textContent = "0";
     return;
   }
 
   locked = true;
   correctAnswers += 1;
+  correctStreak += 1;
+  updateChallengeScore(challengeClean && !hintUsed ? 5 : 3);
   button.classList.add("correct");
   feedback.className = "feedback success";
-  feedback.textContent = "You found it! The path opens up…";
+  feedback.textContent = "You found it! +XP — the path opens up…";
   wordIndex += 1;
   window.setTimeout(renderLesson, 420);
 }
 
 function showSentenceComplete() {
+  const perfectBonus = challengeClean && !hintUsed ? 10 : 0;
+  if (perfectBonus) updateChallengeScore(perfectBonus);
   answerChoices.replaceChildren();
   feedback.className = "feedback complete";
   const message = document.createElement("span");
-  message.textContent = "🌟 Amazing! You found your way.";
+  message.textContent = perfectBonus
+    ? "🌟 Perfect path! +10 bonus XP!"
+    : "🌟 Amazing! Challenge complete!";
   const nextButton = document.createElement("button");
   nextButton.className = "continue-button";
   nextButton.type = "button";
@@ -381,18 +703,24 @@ function showSentenceComplete() {
 }
 
 function advanceLesson() {
-  if (sentenceIndex + 1 < currentLanguage().sentences.length) {
+  const challengeCount = currentLanguage().sentences.length;
+  if (sentenceIndex === completedByLanguage[languageKey]) {
+    completedByLanguage[languageKey] += 1;
     completedSentences += 1;
-    sentenceIndex += 1;
-    wordIndex = 0;
-    renderLesson();
-    return;
   }
-  completedSentences += 1;
-  sentenceIndex = 0;
+
+  const allChallengesComplete = completedByLanguage[languageKey] === challengeCount;
+  sentenceIndex = allChallengesComplete
+    ? 0
+    : completedByLanguage[languageKey];
   wordIndex = 0;
+  currentChallengeXp = 0;
+  challengeClean = true;
+  hintUsed = false;
   renderLesson();
-  showToast(`Wonderful work! You've practiced ${completedSentences} sentences and found ${correctAnswers} words.`);
+  if (allChallengesComplete) {
+    showToast(`Amazing! You finished all ${challengeCount} challenges and earned ${totalXp} XP.`);
+  }
 }
 
 function showToast(message) {
@@ -424,8 +752,12 @@ function chooseLanguage(nextLanguage) {
   }
 
   languageKey = nextLanguage;
-  sentenceIndex = 0;
+  const completed = completedByLanguage[languageKey];
+  sentenceIndex = completed === currentLanguage().sentences.length ? 0 : completed;
   wordIndex = 0;
+  currentChallengeXp = 0;
+  challengeClean = true;
+  hintUsed = false;
   locked = false;
   document.body.dataset.language = languageKey;
   document.body.classList.remove("theme-switching");
@@ -471,6 +803,8 @@ languageOptions.forEach((option, index) => {
 hintButton.addEventListener("click", () => {
   const hint = currentSentence().words[wordIndex]?.hint;
   if (!hint) return;
+  hintUsed = true;
+  challengeClean = false;
   hintBox.textContent = hint;
   hintBox.hidden = false;
 });
@@ -487,13 +821,15 @@ document.querySelectorAll(".nav-item").forEach((item) => {
     } else if (item.dataset.view === "explore") {
       showToast("More language adventures are coming soon. Keep exploring!");
     } else if (item.dataset.view === "progress") {
-      showToast(`So far, you've practiced ${correctAnswers} words across ${completedSentences} completed sentences.`);
+      showToast(`${totalXp} XP earned · ${correctAnswers} words found · ${completedSentences} challenges completed.`);
     }
   });
 });
 
 document.querySelector("#map-button").addEventListener("click", () => {
-  showToast("You're on Unit 02. Complete today's lesson to open your next stop!");
+  const completed = completedByLanguage[languageKey];
+  const total = currentLanguage().sentences.length;
+  showToast(`${completed} of ${total} ${currentLanguage().name} challenges complete. ${total - completed} to go!`);
 });
 
 document.querySelector(".notification-button").addEventListener("click", () => {
@@ -518,61 +854,60 @@ document.addEventListener("click", (event) => {
   window.setTimeout(() => sparkle.remove(), 700);
 });
 
-function updateProfileButton() {
-  const name = savedProfile?.name || "Little explorer";
-  profileButton.querySelector(".avatar").textContent = savedProfile
-    ? name.trim().charAt(0).toUpperCase()
-    : "✦";
-  profileButton.querySelector(".profile-copy strong").textContent = name;
-  profileButton.querySelector(".profile-copy small").textContent = savedProfile
-    ? "Learner profile saved"
-    : "Sign in to save your profile";
-  profileButton.setAttribute("aria-label", savedProfile
-    ? `Your account, ${name}`
-    : "Sign in to your account");
+function unlockWebsite() {
+  appShell.hidden = false;
+  appShell.inert = true;
+  appShell.setAttribute("aria-hidden", "true");
+  appShell.classList.add("app-unlocking");
+  loginGate.classList.add("login-leaving");
+  loginSubmit.disabled = true;
+  loginPassword.value = "";
+  unlockTimer = window.setTimeout(() => {
+    loginGate.hidden = true;
+    loginGate.classList.remove("login-leaving");
+    appShell.classList.remove("app-unlocking");
+    appShell.inert = false;
+    appShell.setAttribute("aria-hidden", "false");
+    document.querySelector(".account-icon").focus();
+  }, 420);
 }
 
-function showAccountDialog() {
-  accountForm.reset();
-  accountMode = "signin";
-  accountStatus.textContent = "";
-  nameField.hidden = true;
-  nameField.querySelector("input").required = false;
+function lockWebsite() {
+  window.clearTimeout(unlockTimer);
+  accountDialog.close();
+  appShell.hidden = true;
+  appShell.inert = true;
+  appShell.setAttribute("aria-hidden", "true");
+  appShell.classList.remove("app-unlocking");
+  loginGate.hidden = false;
+  loginGate.classList.remove("login-leaving");
+  loginForm.reset();
+  loginSubmit.disabled = false;
+  loginError.textContent = "";
+  loginUsername.focus();
+}
 
-  if (savedProfile) {
-    accountTitle.textContent = "You're signed in!";
-    accountIntro.textContent = `${savedProfile.email} · saved on this browser`;
-    emailField.hidden = true;
-    passwordField.hidden = true;
-    accountSubmit.hidden = true;
-    accountSwitch.hidden = true;
-    accountSignOut.hidden = false;
-  } else {
-    accountTitle.textContent = "Welcome back, explorer!";
-    accountIntro.textContent = "Sign in to keep your learner profile on this device.";
-    emailField.hidden = false;
-    passwordField.hidden = false;
-    accountSubmit.hidden = false;
-    accountSubmit.textContent = "Sign in";
-    accountSwitch.hidden = false;
-    accountSwitch.textContent = "New here? Create an account";
-    accountSignOut.hidden = true;
+loginForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  if (loginUsername.value.trim() === "linggua" && loginPassword.value === "admin") {
+    loginError.textContent = "";
+    unlockWebsite();
+    return;
   }
+  loginError.textContent = "That username or password isn't quite right. Try the demo account below.";
+  loginPassword.value = "";
+  loginCard.classList.remove("login-shake");
+  void loginCard.offsetWidth;
+  loginCard.classList.add("login-shake");
+  loginPassword.focus();
+});
+
+document.querySelector(".profile-button").addEventListener("click", () => {
   accountDialog.showModal();
-}
-
-function saveProfile(profile) {
-  try {
-    window.localStorage.setItem("lingua-profile", JSON.stringify(profile));
-    return true;
-  } catch (error) {
-    console.error("Could not save the local learner profile.", error);
-    return false;
-  }
-}
-
-profileButton.addEventListener("click", showAccountDialog);
-document.querySelector(".account-icon").addEventListener("click", showAccountDialog);
+});
+document.querySelector(".account-icon").addEventListener("click", () => {
+  accountDialog.showModal();
+});
 
 document.querySelector(".dialog-close").addEventListener("click", () => {
   accountDialog.close();
@@ -582,63 +917,13 @@ accountDialog.addEventListener("click", (event) => {
   if (event.target === accountDialog) accountDialog.close();
 });
 
-accountSwitch.addEventListener("click", () => {
-  accountMode = accountMode === "signin" ? "create" : "signin";
-  const isCreating = accountMode === "create";
-  accountTitle.textContent = isCreating ? "Let's make your account!" : "Welcome back, explorer!";
-  accountIntro.textContent = isCreating
-    ? "Choose a name for your learner profile."
-    : "Sign in to keep your learner profile on this device.";
-  nameField.hidden = !isCreating;
-  accountName.required = isCreating;
-  accountPassword.autocomplete = isCreating ? "new-password" : "current-password";
-  accountSubmit.textContent = isCreating ? "Create my account" : "Sign in";
-  accountSwitch.textContent = isCreating
-    ? "Already have an account? Sign in"
-    : "New here? Create an account";
-});
-
-accountForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const email = accountEmail.value.trim();
-  const name = accountMode === "create"
-    ? accountName.value.trim()
-    : email.split("@")[0].replace(/[._-]+/g, " ");
-  savedProfile = { name: name || "Little explorer", email };
-  const saved = saveProfile(savedProfile);
-  accountDialog.close();
-  updateProfileButton();
-  showToast(saved
-    ? `Welcome, ${savedProfile.name}! Your learner profile is saved on this browser.`
-    : "Welcome! Your profile is active for this visit, but this browser could not save it.");
-});
-
 accountSignOut.addEventListener("click", () => {
-  try {
-    window.localStorage.removeItem("lingua-profile");
-  } catch (error) {
-    console.error("Could not remove the local learner profile.", error);
-    showToast("Couldn't clear the saved profile from this browser.");
-    return;
-  }
-  savedProfile = null;
-  updateProfileButton();
-  accountDialog.close();
-  showToast("You have signed out of this browser.");
+  lockWebsite();
 });
-
-try {
-  const profileJson = window.localStorage.getItem("lingua-profile");
-  if (profileJson) {
-    const profile = JSON.parse(profileJson);
-    if (typeof profile.name === "string" && typeof profile.email === "string") {
-      savedProfile = profile;
-      updateProfileButton();
-    }
-  }
-} catch (error) {
-  console.error("Could not restore the local learner profile.", error);
-  showToast("Your saved profile could not be opened in this browser.");
-}
 
 renderLesson();
+appShell.hidden = true;
+appShell.inert = true;
+appShell.setAttribute("aria-hidden", "true");
+loginGate.hidden = false;
+loginUsername.focus();
