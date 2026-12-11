@@ -38,9 +38,11 @@
           <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required />
         </label>
         <div class="demo-credentials">
-          <span class="demo-label">DEMO ACCOUNT</span>
+          <span class="demo-label">DEMO ACCOUNTS</span>
           <span>Username <strong>linggua</strong></span>
           <span>Password <strong>admin</strong></span>
+          <span>Username <strong>lingadmin</strong></span>
+          <span>Password <strong>admin1</strong></span>
         </div>
         <button class="login-submit" type="submit">Log in <span aria-hidden="true">→</span></button>
         <p class="login-error" id="login-error" role="alert" aria-live="assertive"></p>
@@ -211,7 +213,7 @@
         <div class="account-mascot" aria-hidden="true">✦</div>
         <p class="account-eyebrow">YOUR LITTLE CORNER OF THE WORLD</p>
         <h2 id="account-title">You're signed in!</h2>
-        <p class="account-intro">Demo learner <strong>linggua</strong> is signed in for this visit.</p>
+        <p class="account-intro">Demo learner <strong id="account-username">linggua</strong> is signed in for this visit.</p>
         <p class="prototype-note"><strong>Demo account:</strong> Sign-in is only a local page gate, not real account security.</p>
         <button class="account-signout" type="button" id="account-signout">Log out</button>
       </div>

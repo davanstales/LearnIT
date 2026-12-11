@@ -499,7 +499,13 @@ const loginSubmit = document.querySelector(".login-submit");
 const loginError = document.querySelector("#login-error");
 const accountDialog = document.querySelector("#account-dialog");
 const accountSignOut = document.querySelector("#account-signout");
+const accountUsername = document.querySelector("#account-username");
 const sparkleLayer = document.querySelector(".sparkle-layer");
+
+const demoAccounts = [
+  { username: "linggua", password: "admin" },
+  { username: "lingadmin", password: "admin1" },
+];
 
 let languageKey = "spanish";
 let sentenceIndex = 0;
@@ -875,6 +881,7 @@ function unlockWebsite() {
 function lockWebsite() {
   window.clearTimeout(unlockTimer);
   accountDialog.close();
+  accountUsername.textContent = "linggua";
   appShell.hidden = true;
   appShell.inert = true;
   appShell.setAttribute("aria-hidden", "true");
@@ -889,7 +896,12 @@ function lockWebsite() {
 
 loginForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  if (loginUsername.value.trim() === "linggua" && loginPassword.value === "admin") {
+  const username = loginUsername.value.trim();
+  const account = demoAccounts.find(
+    (candidate) => candidate.username === username && candidate.password === loginPassword.value,
+  );
+  if (account) {
+    accountUsername.textContent = account.username;
     loginError.textContent = "";
     unlockWebsite();
     return;
