@@ -1,20 +1,69 @@
 # Lingua
 
-A cheerful, interactive language-learning experience built with plain HTML, CSS, and JavaScript.
+A playful language-learning app built with HTML, CSS, and JavaScript. Supabase
+Auth manages accounts; PostgreSQL stores XP and challenge progress with
+row-level security.
 
-## Run it
+## Supabase setup
 
-Open `index.html` in a browser. No build step or dependencies are required.
+1. In the Supabase SQL Editor, run [`supabase-schema.sql`](./supabase-schema.sql).
+   Rerun it after updates to install the admin-role, profile, and lesson-override
+   policies.
+2. Confirm the project URL and publishable key at the top of `app.js` match your
+   Supabase project. The publishable key is intended for browser use; never put
+   a `service_role` key or database password in frontend code.
+3. Configure the Supabase Auth email-confirmation setting for your intended
+   signup flow. With confirmation enabled, new learners need to confirm their
+   email before logging in.
+4. Serve the app over HTTP. For example, run `python3 -m http.server 8000` in
+   this folder and open `http://localhost:8000`. Opening `index.html` directly
+   will not load the Supabase client module.
 
-## Try a lesson
+## Create an administrator
 
-- Choose from Spanish, French, Japanese, German, Italian, Portuguese, Korean, or Mandarin Chinese.
-- Open the language menu with a click or keyboard arrows; each language has its own colors and transition.
-- Pick the correct word to move forward along the sentence path.
-- Use **Get a clue!** for a hint, or **Take a break** if you want to pause.
-- Complete five challenges per language, with longer sentences as you progress.
-- Earn XP for correct words and a perfect-challenge bonus; watch your streak and path progress update.
+1. Register the administrator using the app, then confirm the email address.
+   Never add the password to source code or share a Supabase `service_role` key.
+2. In the SQL Editor, promote the confirmed account. Replace the email below
+   with the exact email used at registration:
 
-The larger, playful interface adapts to smaller screens, with the language picker moved into the mobile header for easier access.
+   ```sql
+   do $$
+   declare
+     admin_user_id uuid;
+   begin
+     select id into admin_user_id
+     from auth.users
+     where lower(email) = lower('admin@example.com')
+       and email_confirmed_at is not null;
 
-The learning app is hidden until you log in. For this front-end demo, use username `linggua` and password `admin`; the check runs in the page only and does not send or store the password. This is a visual gate, not production authentication.
+     if admin_user_id is null then
+       raise exception 'No confirmed account found for that email';
+     end if;
+
+     insert into public.user_roles (user_id, role)
+     values (admin_user_id, 'admin')
+     on conflict (user_id) do update set role = excluded.role;
+   end
+   $$;
+   ```
+
+Admin users get an Admin Studio view to list learner profiles, adjust learner
+XP, and edit lesson challenge titles, translations, words, choices, and hints.
+Creating, disabling, or deleting Supabase Auth accounts remains an owner-level
+operation in Supabase; the browser app never receives privileged credentials.
+
+Registration and login use Supabase Auth. XP and challenge completion sync to
+the signed-in user's `user_progress` row. Row-level security restricts access
+to that user's row. Accounts and progress from the old browser-only demo are
+not migrated; the old plaintext local account list is removed when the app
+starts.
+
+## Learning features
+
+- Choose from Spanish, French, Japanese, German, Italian, Portuguese, Korean,
+  Filipino, or Mandarin Chinese.
+- Build sentences from shuffled word choices, use hints, and earn XP.
+- Track challenge completion and level progress across devices.
+- Switch between light and dark themes.
+
+The app is responsive and supports reduced-motion preferences.

@@ -16,7 +16,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
-    <script src="app.js" defer></script>
+    <script type="module" src="app.js"></script>
   </head>
   <body data-language="spanish">
     <section class="login-gate" id="login-gate" aria-labelledby="login-title">
@@ -30,24 +30,21 @@
         <h1 class="login-title" id="login-title">Welcome back,<br /><span>explorer!</span></h1>
         <p class="login-intro" id="login-intro">Log in first, then pick a language and start exploring.</p>
         <label class="login-field">
-          <span>Username</span>
-          <input id="login-username" name="username" type="text" autocomplete="username" placeholder="Your username" required />
+          <span>Email</span>
+          <input id="login-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+        </label>
+        <label class="login-field register-only" id="register-username-field" hidden>
+          <span>Explorer name</span>
+          <input id="register-username" name="username" type="text" autocomplete="nickname" placeholder="What should we call you?" minlength="3" maxlength="24" />
         </label>
         <label class="login-field">
           <span>Password</span>
           <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required />
         </label>
-        <div class="demo-credentials">
-          <span class="demo-label">DEMO ACCOUNTS</span>
-          <span>Username <strong>linggua</strong></span>
-          <span>Password <strong>admin</strong></span>
-          <span>Username <strong>lingadmin</strong></span>
-          <span>Password <strong>admin1</strong></span>
-        </div>
         <button class="login-submit" type="submit"><span class="login-submit-label">Log in</span> <span aria-hidden="true">→</span></button>
         <button class="login-switch" type="button" id="login-switch">New explorer? Create an account</button>
         <p class="login-error" id="login-error" role="alert" aria-live="assertive"></p>
-        <p class="login-footnote">This is a demo sign-in. Your password is checked in this page only and is never saved or sent.</p>
+        <p class="login-footnote">Your account is securely managed by Supabase.</p>
       </form>
     </section>
 
@@ -72,6 +69,10 @@
           <button class="nav-item" data-view="progress">
             <span class="nav-icon" aria-hidden="true">🌟</span>
             <span>My progress</span>
+          </button>
+          <button class="nav-item" data-view="admin" id="admin-nav" hidden>
+            <span class="nav-icon" aria-hidden="true">🛠️</span>
+            <span>Admin studio</span>
           </button>
         </nav>
 
@@ -132,6 +133,7 @@
         </header>
 
         <div class="page-content" id="page-content">
+          <div id="learner-view">
           <section class="welcome-row">
             <div>
               <p class="eyebrow"><span class="eyebrow-line"></span> YOUR DAILY ADVENTURE</p>
@@ -174,14 +176,26 @@
                 <div><span class="exercise-step" id="exercise-step">01</span><span class="exercise-label" id="challenge-label">BUILD THE SENTENCE</span></div>
                 <button class="hint-button" id="hint-button"><span aria-hidden="true">✧</span> Get a clue!</button>
               </div>
-              <p class="instruction" id="instruction">Tap the next word to move along the path!</p>
+              <p class="instruction" id="instruction">Build this sentence with the word tiles below.</p>
               <div class="hint-box" id="hint-box" hidden></div>
-
+              <div class="challenge-brief" aria-label="Sentence to build">
+                <span class="challenge-brief-label">YOUR SENTENCE</span>
+                <div class="translation-line"><span class="translation-icon" aria-hidden="true">💬</span><strong id="translation">I would like a coffee, please.</strong></div>
+              </div>
               <div class="sentence-track" id="sentence-track" aria-live="polite"></div>
-              <div class="translation-line"><span class="translation-icon" aria-hidden="true">↳</span><span id="translation">I would like a coffee, please.</span></div>
 
               <div class="answer-area">
                 <div class="answer-topline"><span>PICK THE NEXT WORD</span><span id="word-progress">WORD 1 OF 6</span></div>
+                <div class="challenge-start" id="challenge-start">
+                  <div>
+                    <span class="challenge-start-eyebrow">READY TO EXPLORE?</span>
+                    <strong id="challenge-start-title">Build the sentence</strong>
+                    <p>Tap Start, then choose one word at a time.</p>
+                  </div>
+                  <button class="challenge-start-button" id="challenge-start-button" type="button">
+                    <span aria-hidden="true">▶</span> Start challenge
+                  </button>
+                </div>
                 <div class="answer-choices" id="answer-choices"></div>
                 <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
               </div>
@@ -206,6 +220,48 @@
             </aside>
           </section>
           <footer class="page-footer"><span>Made for curious minds.</span><span>You're doing great! <span aria-hidden="true">♥</span></span></footer>
+          </div>
+          <section class="admin-view" id="admin-view" aria-labelledby="admin-title" hidden>
+            <header class="admin-header">
+              <p class="eyebrow"><span class="eyebrow-line"></span> ADMIN STUDIO</p>
+              <h1 id="admin-title">Help Lingua grow!</h1>
+              <p>Look after learner progress and keep lessons fresh.</p>
+            </header>
+            <div class="admin-tabs" role="tablist" aria-label="Admin tools">
+              <button class="admin-tab active" type="button" role="tab" aria-selected="true" aria-controls="admin-learners-panel" data-admin-tab="learners">Learners</button>
+              <button class="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="admin-lessons-panel" data-admin-tab="lessons">Lessons</button>
+            </div>
+            <section class="admin-panel" id="admin-learners-panel" role="tabpanel">
+              <div class="admin-panel-heading">
+                <div><h2>Learner accounts</h2><p>Review accounts and adjust XP. Account sign-in and deletion stay in Supabase Auth.</p></div>
+                <button class="admin-action secondary" type="button" id="admin-refresh">Refresh list</button>
+              </div>
+              <p class="admin-status" id="admin-learners-status" role="status" aria-live="polite"></p>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead><tr><th>Explorer</th><th>Email</th><th>XP</th><th>Challenges</th><th>Updated</th><th>Action</th></tr></thead>
+                  <tbody id="admin-learners-body"></tbody>
+                </table>
+              </div>
+            </section>
+            <section class="admin-panel" id="admin-lessons-panel" role="tabpanel" hidden>
+              <div class="admin-panel-heading">
+                <div><h2>Lesson workshop</h2><p>Edit challenge titles, translations, word answers, choices, and hints.</p></div>
+              </div>
+              <div class="admin-editor-controls">
+                <label class="admin-field">Language<select id="admin-language"></select></label>
+                <label class="admin-field">Challenge<select id="admin-challenge"></select></label>
+              </div>
+              <form id="admin-lesson-form">
+                <label class="admin-field">Challenge title<input id="admin-challenge-title" required maxlength="80" /></label>
+                <label class="admin-field">Sentence meaning (English)<input id="admin-translation" required maxlength="240" /></label>
+                <div class="admin-words-heading"><h3>Word tiles</h3><button class="admin-action secondary" type="button" id="admin-add-word">Add word</button></div>
+                <div class="admin-word-list" id="admin-word-list"></div>
+                <p class="admin-status" id="admin-lesson-status" role="status" aria-live="polite"></p>
+                <button class="admin-action primary" type="submit" id="admin-save-lesson">Save lesson</button>
+              </form>
+            </section>
+          </section>
         </div>
       </main>
     </div>
@@ -216,13 +272,12 @@
         <div class="account-mascot" aria-hidden="true">✦</div>
         <p class="account-eyebrow">YOUR LITTLE CORNER OF THE WORLD</p>
         <h2 id="account-title">You're signed in!</h2>
-        <p class="account-intro">Demo learner <strong id="account-username">linggua</strong> is signed in for this visit.</p>
+        <p class="account-intro">Explorer <strong id="account-username">Little explorer</strong> is signed in.</p>
         <div class="level-card">
           <span class="level-badge" id="level-badge">Level 1</span>
           <div class="level-progress-copy"><strong id="level-name">New Explorer</strong><span id="level-progress-text">0 / 100 XP</span></div>
           <div class="level-progress-track"><span id="level-progress-bar"></span></div>
         </div>
-        <p class="prototype-note"><strong>Demo account:</strong> Sign-in is only a local page gate, not real account security.</p>
         <button class="account-signout" type="button" id="account-signout">Log out</button>
       </div>
     </dialog>

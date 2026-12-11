@@ -1,3 +1,17 @@
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const SUPABASE_URL = "https://zptntruztgbyvxuqjaxd.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_PJvo2SHyXdxgs8TYwuoQhg_hafVFlJ6";
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+  auth: {
+    autoRefreshToken: true,
+    persistSession: true,
+    detectSessionInUrl: true,
+  },
+});
+
+localStorage.removeItem("linguaRegisteredAccounts");
+
 const lessons = {
   spanish: {
     name: "Spanish",
@@ -777,7 +791,9 @@ const appShell = document.querySelector("#app-shell");
 const loginGate = document.querySelector("#login-gate");
 const loginForm = document.querySelector("#login-form");
 const loginCard = document.querySelector(".login-card");
-const loginUsername = document.querySelector("#login-username");
+const loginEmail = document.querySelector("#login-email");
+const registerUsername = document.querySelector("#register-username");
+const registerUsernameField = document.querySelector("#register-username-field");
 const loginPassword = document.querySelector("#login-password");
 const loginSubmit = document.querySelector(".login-submit");
 const loginError = document.querySelector("#login-error");
@@ -796,11 +812,22 @@ const levelProgressText = document.querySelector("#level-progress-text");
 const levelProgressBar = document.querySelector("#level-progress-bar");
 const profileName = document.querySelector("#profile-name");
 const profileStatus = document.querySelector("#profile-status");
-
-const demoAccounts = [
-  { username: "linggua", password: "admin" },
-  { username: "lingadmin", password: "admin1" },
-];
+const challengeStart = document.querySelector("#challenge-start");
+const challengeStartButton = document.querySelector("#challenge-start-button");
+const challengeStartTitle = document.querySelector("#challenge-start-title");
+const adminNav = document.querySelector("#admin-nav");
+const learnerView = document.querySelector("#learner-view");
+const adminView = document.querySelector("#admin-view");
+const adminLearnersBody = document.querySelector("#admin-learners-body");
+const adminLearnersStatus = document.querySelector("#admin-learners-status");
+const adminLessonStatus = document.querySelector("#admin-lesson-status");
+const adminLanguageSelect = document.querySelector("#admin-language");
+const adminChallengeSelect = document.querySelector("#admin-challenge");
+const adminLessonForm = document.querySelector("#admin-lesson-form");
+const adminChallengeTitle = document.querySelector("#admin-challenge-title");
+const adminTranslation = document.querySelector("#admin-translation");
+const adminWordList = document.querySelector("#admin-word-list");
+const adminSaveLesson = document.querySelector("#admin-save-lesson");
 
 const levelNames = [
   "New Explorer",
@@ -816,6 +843,10 @@ const levelNames = [
 ];
 let registerMode = false;
 let signedInUsername = "";
+let currentUser = null;
+let isAdmin = false;
+let progressSaveTimer = 0;
+let unlockTimer;
 
 let languageKey = "spanish";
 let sentenceIndex = 0;
@@ -843,39 +874,94 @@ let correctStreak = 0;
 let challengeClean = true;
 let hintUsed = false;
 let locked = false;
+let challengeStarted = false;
 let toastTimer;
 let themeTimer;
 let sparkleIndex = 0;
-let unlockTimer;
-
 const XP_PER_LEVEL = 100;
 
-function getRegisteredAccounts() {
-  try {
-    return JSON.parse(localStorage.getItem("linguaRegisteredAccounts") || "[]");
-  } catch {
-    return [];
-  }
+async function getUserProgress(userId) {
+  const { data, error } = await supabase
+    .from("user_progress")
+    .select("total_xp, completed_by_language")
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (error) throw error;
+  return data;
 }
 
-function saveRegisteredAccounts(accounts) {
-  localStorage.setItem("linguaRegisteredAccounts", JSON.stringify(accounts));
+async function getUserRole(userId) {
+  const { data, error } = await supabase
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (error) throw error;
+  return data?.role || null;
 }
 
-function getUserProgress(username) {
-  try {
-    return JSON.parse(localStorage.getItem(`linguaProgress:${username}`) || "{}");
-  } catch {
-    return {};
-  }
+function isValidLessonOverride(row) {
+  if (
+    !Object.prototype.hasOwnProperty.call(lessons, row.language_key)
+    || !Array.isArray(row.challenge_titles)
+    || !row.challenge_titles.every((title) => typeof title === "string" && title.trim().length > 0)
+    || !Array.isArray(row.sentences)
+    || row.challenge_titles.length === 0
+    || row.challenge_titles.length !== row.sentences.length
+    || row.challenge_titles.length > challengeLevels.length
+  ) return false;
+
+  return row.sentences.every((sentence) => (
+    typeof sentence.translation === "string"
+    && Array.isArray(sentence.words)
+    && sentence.words.length > 0
+    && sentence.words.every((word) => (
+      typeof word.answer === "string"
+      && word.answer.trim().length > 0
+      && typeof word.hint === "string"
+      && Array.isArray(word.choices)
+      && word.choices.length >= 2
+      && word.choices.length <= 8
+      && word.choices.every((choice) => typeof choice === "string" && choice.trim().length > 0)
+      && word.choices.includes(word.answer)
+    ))
+  ));
 }
 
-function saveUserProgress() {
-  if (!signedInUsername) return;
-  localStorage.setItem(`linguaProgress:${signedInUsername}`, JSON.stringify({
-    totalXp,
-    completedByLanguage,
-  }));
+async function loadLessonOverrides() {
+  const { data, error } = await supabase
+    .from("lesson_overrides")
+    .select("language_key, challenge_titles, sentences");
+  if (error) throw error;
+  data.forEach((row) => {
+    if (!isValidLessonOverride(row)) {
+      console.error(`Ignoring invalid lesson override for ${row.language_key}.`);
+      return;
+    }
+    lessons[row.language_key].challengeTitles = row.challenge_titles;
+    lessons[row.language_key].sentences = row.sentences;
+  });
+}
+
+async function saveUserProgress() {
+  if (!currentUser) return;
+  const { error } = await supabase.from("user_progress").upsert({
+    user_id: currentUser.id,
+    total_xp: totalXp,
+    completed_by_language: completedByLanguage,
+    updated_at: new Date().toISOString(),
+  }, { onConflict: "user_id" });
+  if (error) throw error;
+}
+
+function queueProgressSave() {
+  if (!currentUser) return;
+  window.clearTimeout(progressSaveTimer);
+  progressSaveTimer = window.setTimeout(() => {
+    saveUserProgress().catch((error) => {
+      showToast(`Your progress could not be saved: ${error.message}`);
+    });
+  }, 350);
 }
 
 function getPlayerLevel() {
@@ -891,7 +977,7 @@ function updateLevelDisplay() {
   levelProgressText.textContent = `${xpIntoLevel} / ${XP_PER_LEVEL} XP`;
   levelProgressBar.style.width = `${level === levelNames.length ? 100 : (xpIntoLevel / XP_PER_LEVEL) * 100}%`;
   totalXpDisplay.textContent = `${totalXp} XP · Level ${level}`;
-  profileStatus.textContent = `Level ${level} · ${levelLabel}`;
+  profileStatus.textContent = `${isAdmin ? "Admin · " : ""}Level ${level} · ${levelLabel}`;
   profileName.textContent = signedInUsername || "Little explorer";
 }
 
@@ -957,10 +1043,11 @@ function renderLesson() {
   });
 
   hintBox.hidden = true;
-  hintButton.disabled = sentenceComplete;
+  hintButton.disabled = sentenceComplete || !challengeStarted;
+  challengeStartTitle.textContent = language.challengeTitles[sentenceIndex];
   instruction.textContent = sentenceComplete
     ? "Amazing job! Ready for the next little adventure?"
-    : "Tap the next word to move along the path!";
+    : "Build this sentence by choosing the next word.";
   instruction.classList.toggle("success", sentenceComplete);
 
   if (sentenceComplete) {
@@ -971,6 +1058,11 @@ function renderLesson() {
   feedback.className = "feedback";
   feedback.textContent = "";
   answerChoices.replaceChildren();
+  challengeStart.hidden = challengeStarted;
+  if (!challengeStarted) {
+    locked = true;
+    return;
+  }
   shuffledChoices(sentence.words[wordIndex].choices).forEach((choice) => {
     const button = document.createElement("button");
     button.className = "choice-button";
@@ -1036,7 +1128,7 @@ function updateChallengeScore(points) {
   totalXp += points;
   currentChallengeXp += points;
   updateLevelDisplay();
-  saveUserProgress();
+  queueProgressSave();
   const newLevel = getPlayerLevel();
   if (newLevel > previousLevel) {
     showToast(`Level up! You're now Level ${newLevel}: ${levelNames[newLevel - 1]}.`);
@@ -1117,7 +1209,8 @@ function advanceLesson() {
   currentChallengeXp = 0;
   challengeClean = true;
   hintUsed = false;
-  saveUserProgress();
+  challengeStarted = false;
+  queueProgressSave();
   renderLesson();
   if (allChallengesComplete) {
     showToast(`Amazing! You finished all ${challengeCount} challenges and earned ${totalXp} XP.`);
@@ -1144,6 +1237,229 @@ function setLanguageMenuOpen(open, focusSelected = false) {
   }
 }
 
+function addAdminWordRow(word = { answer: "", choices: [], hint: "" }) {
+  const row = document.createElement("div");
+  row.className = "admin-word-row";
+
+  const answerField = document.createElement("label");
+  answerField.className = "admin-field";
+  answerField.textContent = "Correct word";
+  const answerInput = document.createElement("input");
+  answerInput.className = "admin-word-answer";
+  answerInput.value = word.answer;
+  answerInput.required = true;
+  answerField.append(answerInput);
+
+  const choicesField = document.createElement("label");
+  choicesField.className = "admin-field";
+  choicesField.textContent = "Choices (JSON list)";
+  const choicesInput = document.createElement("textarea");
+  choicesInput.className = "admin-word-choices";
+  choicesInput.value = JSON.stringify(word.choices);
+  choicesInput.rows = 2;
+  choicesInput.required = true;
+  choicesField.append(choicesInput);
+
+  const hintField = document.createElement("label");
+  hintField.className = "admin-field";
+  hintField.textContent = "Hint";
+  const hintInput = document.createElement("input");
+  hintInput.className = "admin-word-hint";
+  hintInput.value = word.hint;
+  hintInput.required = true;
+  hintField.append(hintInput);
+
+  const removeButton = document.createElement("button");
+  removeButton.className = "admin-action remove-word";
+  removeButton.type = "button";
+  removeButton.textContent = "Remove";
+  removeButton.setAttribute("aria-label", "Remove this word tile");
+  removeButton.addEventListener("click", () => row.remove());
+
+  row.append(answerField, choicesField, hintField, removeButton);
+  adminWordList.append(row);
+}
+
+function populateAdminLanguages() {
+  adminLanguageSelect.replaceChildren();
+  Object.entries(lessons).forEach(([key, language]) => {
+    const option = document.createElement("option");
+    option.value = key;
+    option.textContent = `${language.flag} ${language.name}`;
+    adminLanguageSelect.append(option);
+  });
+  populateAdminChallenges();
+}
+
+function populateAdminChallenges() {
+  const language = lessons[adminLanguageSelect.value];
+  if (!language) return;
+  const previous = Number(adminChallengeSelect.value) || 0;
+  adminChallengeSelect.replaceChildren();
+  language.challengeTitles.forEach((title, index) => {
+    const option = document.createElement("option");
+    option.value = String(index);
+    option.textContent = `${index + 1}. ${title}`;
+    adminChallengeSelect.append(option);
+  });
+  adminChallengeSelect.value = String(Math.min(previous, language.challengeTitles.length - 1));
+  populateAdminLessonForm();
+}
+
+function populateAdminLessonForm() {
+  const language = lessons[adminLanguageSelect.value];
+  const challengeIndex = Number(adminChallengeSelect.value);
+  const sentence = language?.sentences[challengeIndex];
+  if (!sentence) return;
+  adminChallengeTitle.value = language.challengeTitles[challengeIndex];
+  adminTranslation.value = sentence.translation;
+  adminWordList.replaceChildren();
+  sentence.words.forEach(addAdminWordRow);
+  adminLessonStatus.textContent = "";
+}
+
+async function loadAdminLearners() {
+  adminLearnersStatus.textContent = "Loading learner accounts…";
+  adminLearnersBody.replaceChildren();
+  try {
+    const [{ data: profiles, error: profilesError }, { data: progressRows, error: progressError }] = await Promise.all([
+      supabase.from("profiles").select("user_id, email, display_name, created_at").order("created_at", { ascending: false }),
+      supabase.from("user_progress").select("user_id, total_xp, completed_by_language, updated_at"),
+    ]);
+    if (profilesError) throw profilesError;
+    if (progressError) throw progressError;
+    const progressByUser = new Map(progressRows.map((row) => [row.user_id, row]));
+
+    profiles.forEach((profile) => {
+      const progress = progressByUser.get(profile.user_id);
+      const row = document.createElement("tr");
+      const nameCell = document.createElement("td");
+      nameCell.textContent = profile.display_name;
+      const emailCell = document.createElement("td");
+      emailCell.textContent = profile.email;
+      const xpCell = document.createElement("td");
+      const xpInput = document.createElement("input");
+      xpInput.className = "admin-xp-input";
+      xpInput.type = "number";
+      xpInput.min = "0";
+      xpInput.max = "10000000";
+      xpInput.step = "1";
+      xpInput.value = String(progress?.total_xp || 0);
+      xpInput.setAttribute("aria-label", `XP for ${profile.display_name}`);
+      xpCell.append(xpInput);
+
+      const challengesCell = document.createElement("td");
+      const completed = Object.values(progress?.completed_by_language || {})
+        .reduce((sum, value) => sum + (Number(value) || 0), 0);
+      challengesCell.textContent = String(completed);
+
+      const updatedCell = document.createElement("td");
+      updatedCell.textContent = progress?.updated_at
+        ? new Date(progress.updated_at).toLocaleDateString()
+        : "No progress yet";
+      const actionCell = document.createElement("td");
+      const saveButton = document.createElement("button");
+      saveButton.className = "admin-action secondary";
+      saveButton.type = "button";
+      saveButton.textContent = "Save XP";
+      saveButton.addEventListener("click", async () => {
+        const newXp = Number(xpInput.value);
+        if (!Number.isSafeInteger(newXp) || newXp < 0 || newXp > 10000000) {
+          adminLearnersStatus.textContent = "XP must be a whole number between 0 and 10,000,000.";
+          return;
+        }
+        saveButton.disabled = true;
+        try {
+          const { error } = await supabase.from("user_progress").upsert({
+            user_id: profile.user_id,
+            total_xp: newXp,
+            completed_by_language: progress?.completed_by_language || {},
+            updated_at: new Date().toISOString(),
+          }, { onConflict: "user_id" });
+          if (error) throw error;
+          if (profile.user_id === currentUser.id) {
+            totalXp = newXp;
+            updateLevelDisplay();
+          }
+          await loadAdminLearners();
+          adminLearnersStatus.textContent = `Saved XP for ${profile.display_name}.`;
+        } catch (error) {
+          adminLearnersStatus.textContent = `Could not save learner progress: ${error.message}`;
+        } finally {
+          saveButton.disabled = false;
+        }
+      });
+      actionCell.append(saveButton);
+      row.append(nameCell, emailCell, xpCell, challengesCell, updatedCell, actionCell);
+      adminLearnersBody.append(row);
+    });
+    adminLearnersStatus.textContent = profiles.length
+      ? `${profiles.length} learner account${profiles.length === 1 ? "" : "s"} found.`
+      : "No learner accounts yet.";
+  } catch (error) {
+    adminLearnersStatus.textContent = `Could not load learner accounts: ${error.message}`;
+  }
+}
+
+async function saveAdminLesson(event) {
+  event.preventDefault();
+  const editedLanguageKey = adminLanguageSelect.value;
+  const challengeIndex = Number(adminChallengeSelect.value);
+  const language = lessons[editedLanguageKey];
+  const title = adminChallengeTitle.value.trim();
+  const sentenceTranslation = adminTranslation.value.trim();
+  const words = [];
+
+  try {
+    if (!title || !sentenceTranslation) throw new Error("Add a challenge title and sentence meaning.");
+    adminWordList.querySelectorAll(".admin-word-row").forEach((row) => {
+      const answer = row.querySelector(".admin-word-answer").value.trim();
+      const choices = JSON.parse(row.querySelector(".admin-word-choices").value);
+      const hint = row.querySelector(".admin-word-hint").value.trim();
+      if (!answer || !hint || !Array.isArray(choices) || choices.length < 2 || choices.length > 8) {
+        throw new Error("Each word needs an answer, hint, and 2–8 choices.");
+      }
+      if (!choices.every((choice) => typeof choice === "string" && choice.trim()) || !choices.includes(answer)) {
+        throw new Error("Choices must be text and include the correct answer.");
+      }
+      words.push({ answer, choices, hint });
+    });
+    if (!words.length) throw new Error("Add at least one word tile.");
+
+    adminSaveLesson.disabled = true;
+    adminLessonStatus.textContent = "Saving lesson…";
+    const challengeTitles = [...language.challengeTitles];
+    const sentences = [...language.sentences];
+    challengeTitles[challengeIndex] = title;
+    sentences[challengeIndex] = { words, translation: sentenceTranslation };
+    const { error } = await supabase.from("lesson_overrides").upsert({
+      language_key: editedLanguageKey,
+      challenge_titles: challengeTitles,
+      sentences,
+      updated_by: currentUser.id,
+      updated_at: new Date().toISOString(),
+    }, { onConflict: "language_key" });
+    if (error) throw error;
+
+    language.challengeTitles = challengeTitles;
+    language.sentences = sentences;
+    populateAdminChallenges();
+    adminChallengeSelect.value = String(challengeIndex);
+    populateAdminLessonForm();
+    adminLessonStatus.textContent = "Lesson saved and synced for all learners.";
+    if (editedLanguageKey === languageKey && challengeIndex === sentenceIndex) {
+      sentenceIndex = Math.min(sentenceIndex, currentLanguage().sentences.length - 1);
+      wordIndex = 0;
+      challengeStarted = false;
+      renderLesson();
+    }
+  } catch (error) {
+    adminLessonStatus.textContent = `Could not save lesson: ${error.message}`;
+  } finally {
+    adminSaveLesson.disabled = false;
+  }
+}
+
 function chooseLanguage(nextLanguage) {
   if (!Object.prototype.hasOwnProperty.call(lessons, nextLanguage)) return;
   setLanguageMenuOpen(false);
@@ -1160,6 +1476,7 @@ function chooseLanguage(nextLanguage) {
   challengeClean = true;
   hintUsed = false;
   locked = false;
+  challengeStarted = false;
   document.body.dataset.language = languageKey;
   document.body.classList.remove("theme-switching");
   void document.body.offsetWidth;
@@ -1201,6 +1518,13 @@ languageOptions.forEach((option, index) => {
   });
 });
 
+challengeStartButton.addEventListener("click", () => {
+  challengeStarted = true;
+  locked = false;
+  renderLesson();
+  answerChoices.querySelector(".choice-button")?.focus();
+});
+
 hintButton.addEventListener("click", () => {
   const hint = currentSentence().words[wordIndex]?.hint;
   if (!hint) return;
@@ -1217,15 +1541,54 @@ skipButton.addEventListener("click", () => {
 document.querySelectorAll(".nav-item").forEach((item) => {
   item.addEventListener("click", () => {
     if (item.dataset.view === "learn") {
+      learnerView.hidden = false;
+      adminView.hidden = true;
       document.querySelectorAll(".nav-item").forEach((navItem) => navItem.classList.remove("active"));
       item.classList.add("active");
+      renderLesson();
     } else if (item.dataset.view === "explore") {
+      learnerView.hidden = false;
+      adminView.hidden = true;
       showToast("More language adventures are coming soon. Keep exploring!");
     } else if (item.dataset.view === "progress") {
+      learnerView.hidden = false;
+      adminView.hidden = true;
       showToast(`${totalXp} XP earned · ${correctAnswers} words found · ${completedSentences} challenges done.`);
+    } else if (item.dataset.view === "admin") {
+      if (!isAdmin) {
+        showToast("Admin access is required.");
+        return;
+      }
+      learnerView.hidden = true;
+      adminView.hidden = false;
+      document.querySelectorAll(".nav-item").forEach((navItem) => navItem.classList.remove("active"));
+      item.classList.add("active");
+      loadAdminLearners();
     }
   });
 });
+
+document.querySelectorAll(".admin-tab").forEach((tab) => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".admin-tab").forEach((otherTab) => {
+      const selected = otherTab === tab;
+      otherTab.classList.toggle("active", selected);
+      otherTab.setAttribute("aria-selected", String(selected));
+    });
+    document.querySelectorAll(".admin-panel").forEach((panel) => {
+      panel.hidden = panel.id !== `admin-${tab.dataset.adminTab}-panel`;
+    });
+    if (tab.dataset.adminTab === "learners") loadAdminLearners();
+  });
+});
+
+document.querySelector("#admin-refresh").addEventListener("click", loadAdminLearners);
+adminLanguageSelect.addEventListener("change", populateAdminChallenges);
+adminChallengeSelect.addEventListener("change", populateAdminLessonForm);
+document.querySelector("#admin-add-word").addEventListener("click", () => {
+  addAdminWordRow();
+});
+adminLessonForm.addEventListener("submit", saveAdminLesson);
 
 document.querySelector("#map-button").addEventListener("click", () => {
   const completed = completedByLanguage[languageKey];
@@ -1255,17 +1618,32 @@ document.addEventListener("click", (event) => {
   window.setTimeout(() => sparkle.remove(), 700);
 });
 
-function unlockWebsite() {
-  const progress = getUserProgress(signedInUsername);
-  totalXp = Number(progress.totalXp) || 0;
-  if (progress.completedByLanguage) {
-    Object.keys(completedByLanguage).forEach((key) => {
-      completedByLanguage[key] = Number(progress.completedByLanguage[key]) || 0;
-    });
-  }
+async function unlockWebsite(user) {
+  const [progress, role] = await Promise.all([
+    getUserProgress(user.id),
+    getUserRole(user.id),
+    loadLessonOverrides(),
+  ]);
+  currentUser = user;
+  isAdmin = role === "admin";
+  signedInUsername = user.user_metadata?.username || user.email || "Little explorer";
+  accountUsername.textContent = signedInUsername;
+  totalXp = Number(progress?.total_xp) || 0;
+  Object.keys(completedByLanguage).forEach((key) => {
+    const savedCount = Number(progress?.completed_by_language?.[key]) || 0;
+    completedByLanguage[key] = Math.min(lessons[key].sentences.length, Math.max(0, savedCount));
+  });
   currentChallengeXp = 0;
+  sentenceIndex = completedByLanguage[languageKey] === currentLanguage().sentences.length
+    ? 0
+    : completedByLanguage[languageKey];
   wordIndex = 0;
-  sentenceIndex = 0;
+  challengeStarted = false;
+  populateAdminLanguages();
+  adminNav.hidden = !isAdmin;
+  learnerView.hidden = false;
+  adminView.hidden = true;
+  renderLesson();
   updateLevelDisplay();
   appShell.hidden = false;
   appShell.inert = true;
@@ -1288,7 +1666,16 @@ function lockWebsite() {
   window.clearTimeout(unlockTimer);
   accountDialog.close();
   signedInUsername = "";
-  accountUsername.textContent = "linggua";
+  currentUser = null;
+  isAdmin = false;
+  adminNav.hidden = true;
+  learnerView.hidden = false;
+  adminView.hidden = true;
+  totalXp = 0;
+  Object.keys(completedByLanguage).forEach((key) => {
+    completedByLanguage[key] = 0;
+  });
+  accountUsername.textContent = "Little explorer";
   appShell.hidden = true;
   appShell.inert = true;
   appShell.setAttribute("aria-hidden", "true");
@@ -1298,56 +1685,64 @@ function lockWebsite() {
   loginForm.reset();
   loginSubmit.disabled = false;
   loginError.textContent = "";
-  loginUsername.focus();
+  loginEmail.focus();
 }
 
-loginForm.addEventListener("submit", (event) => {
+loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const username = loginUsername.value.trim();
+  const email = loginEmail.value.trim();
   const password = loginPassword.value;
-  const registeredAccounts = getRegisteredAccounts();
-
+  loginSubmit.disabled = true;
+  loginError.textContent = "";
   if (registerMode) {
+    const username = registerUsername.value.trim();
     if (username.length < 3) {
-      loginError.textContent = "Choose a username with at least 3 characters.";
-      loginUsername.focus();
+      loginError.textContent = "Choose an explorer name with at least 3 characters.";
+      loginSubmit.disabled = false;
+      registerUsername.focus();
       return;
     }
-    if (password.length < 4) {
-      loginError.textContent = "Choose a password with at least 4 characters.";
+    if (password.length < 8) {
+      loginError.textContent = "Choose a password with at least 8 characters.";
+      loginSubmit.disabled = false;
       loginPassword.focus();
       return;
     }
-    if ([...demoAccounts, ...registeredAccounts].some((account) => account.username.toLowerCase() === username.toLowerCase())) {
-      loginError.textContent = "That username is already taken.";
-      loginUsername.focus();
-      return;
+
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: { data: { username } },
+      });
+      if (error) throw error;
+      if (!data.session || !data.user) {
+        loginError.textContent = "Check your email to confirm your account, then log in.";
+        loginSubmit.disabled = false;
+        return;
+      }
+      await unlockWebsite(data.user);
+    } catch (error) {
+      loginError.textContent = error.message || "We couldn't create your account. Please try again.";
+      loginSubmit.disabled = false;
     }
-    registeredAccounts.push({ username, password });
-    saveRegisteredAccounts(registeredAccounts);
-    signedInUsername = username;
-    accountUsername.textContent = username;
-    loginError.textContent = "";
-    unlockWebsite();
     return;
   }
 
-  const account = [...demoAccounts, ...registeredAccounts].find(
-    (candidate) => candidate.username === username && candidate.password === loginPassword.value,
-  );
-  if (account) {
-    signedInUsername = account.username;
-    accountUsername.textContent = account.username;
-    loginError.textContent = "";
-    unlockWebsite();
-    return;
+  try {
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    if (!data.user) throw new Error("Sign-in did not return a user. Please try again.");
+    await unlockWebsite(data.user);
+  } catch (error) {
+    loginError.textContent = error.message || "We couldn't sign you in. Please try again.";
+    loginPassword.value = "";
+    loginCard.classList.remove("login-shake");
+    void loginCard.offsetWidth;
+    loginCard.classList.add("login-shake");
+    loginPassword.focus();
+    loginSubmit.disabled = false;
   }
-  loginError.textContent = "That username or password isn't quite right. Try the demo account below.";
-  loginPassword.value = "";
-  loginCard.classList.remove("login-shake");
-  void loginCard.offsetWidth;
-  loginCard.classList.add("login-shake");
-  loginPassword.focus();
 });
 
 loginSwitch.addEventListener("click", () => {
@@ -1356,15 +1751,18 @@ loginSwitch.addEventListener("click", () => {
     ? "Join the<br /><span>adventure!</span>"
     : "Welcome back,<br /><span>explorer!</span>";
   loginIntro.textContent = registerMode
-    ? "Create a local account to save your XP and level."
+    ? "Create an account to save your XP and level across devices."
     : "Log in first, then pick a language and start exploring.";
   loginSubmitLabel.textContent = registerMode ? "Create account" : "Log in";
+  loginEmail.autocomplete = "email";
+  registerUsernameField.hidden = !registerMode;
+  registerUsername.required = registerMode;
+  loginPassword.autocomplete = registerMode ? "new-password" : "current-password";
   loginSwitch.textContent = registerMode
     ? "Already have an account? Log in"
     : "New explorer? Create an account";
-  document.querySelector(".demo-credentials").hidden = registerMode;
   loginError.textContent = "";
-  loginUsername.focus();
+  (registerMode ? registerUsername : loginEmail).focus();
 });
 
 function applyTheme(theme) {
@@ -1398,13 +1796,40 @@ accountDialog.addEventListener("click", (event) => {
   if (event.target === accountDialog) accountDialog.close();
 });
 
-accountSignOut.addEventListener("click", () => {
-  lockWebsite();
+accountSignOut.addEventListener("click", async () => {
+  accountSignOut.disabled = true;
+  window.clearTimeout(progressSaveTimer);
+  try {
+    await saveUserProgress();
+  } catch (error) {
+    showToast(`Your latest progress may not have synced: ${error.message}`);
+  }
+  try {
+    const { error } = await supabase.auth.signOut();
+    if (error) throw error;
+    lockWebsite();
+  } catch (error) {
+    showToast(`Could not log out: ${error.message}`);
+  } finally {
+    accountSignOut.disabled = false;
+  }
 });
 
 renderLesson();
+populateAdminLanguages();
 appShell.hidden = true;
 appShell.inert = true;
 appShell.setAttribute("aria-hidden", "true");
 loginGate.hidden = false;
-loginUsername.focus();
+loginEmail.focus();
+
+supabase.auth.onAuthStateChange((event, session) => {
+  if (event === "INITIAL_SESSION" && session?.user && !currentUser) {
+    unlockWebsite(session.user).catch((error) => {
+      loginError.textContent = `Unable to load your saved progress: ${error.message}`;
+    });
+  }
+  if (event === "SIGNED_OUT" && currentUser) {
+    lockWebsite();
+  }
+});
