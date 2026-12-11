@@ -785,11 +785,37 @@ const accountDialog = document.querySelector("#account-dialog");
 const accountSignOut = document.querySelector("#account-signout");
 const accountUsername = document.querySelector("#account-username");
 const sparkleLayer = document.querySelector(".sparkle-layer");
+const loginSwitch = document.querySelector("#login-switch");
+const loginIntro = document.querySelector("#login-intro");
+const loginSubmitLabel = document.querySelector(".login-submit-label");
+const loginTitle = document.querySelector("#login-title");
+const themeToggle = document.querySelector("#theme-toggle");
+const levelBadge = document.querySelector("#level-badge");
+const levelName = document.querySelector("#level-name");
+const levelProgressText = document.querySelector("#level-progress-text");
+const levelProgressBar = document.querySelector("#level-progress-bar");
+const profileName = document.querySelector("#profile-name");
+const profileStatus = document.querySelector("#profile-status");
 
 const demoAccounts = [
   { username: "linggua", password: "admin" },
   { username: "lingadmin", password: "admin1" },
 ];
+
+const levelNames = [
+  "New Explorer",
+  "Word Wanderer",
+  "Sentence Scout",
+  "Language Ranger",
+  "Trail Blazer",
+  "Word Wizard",
+  "Adventure Ace",
+  "Lingua Legend",
+  "Master Explorer",
+  "Ultimate Voyager",
+];
+let registerMode = false;
+let signedInUsername = "";
 
 let languageKey = "spanish";
 let sentenceIndex = 0;
@@ -807,6 +833,9 @@ const challengeLevels = [
   "Language star",
   "Bonus builder",
   "Adventure master",
+  "Challenge champion",
+  "Language hero",
+  "Global explorer",
 ];
 let totalXp = 0;
 let currentChallengeXp = 0;
@@ -818,6 +847,53 @@ let toastTimer;
 let themeTimer;
 let sparkleIndex = 0;
 let unlockTimer;
+
+const XP_PER_LEVEL = 100;
+
+function getRegisteredAccounts() {
+  try {
+    return JSON.parse(localStorage.getItem("linguaRegisteredAccounts") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveRegisteredAccounts(accounts) {
+  localStorage.setItem("linguaRegisteredAccounts", JSON.stringify(accounts));
+}
+
+function getUserProgress(username) {
+  try {
+    return JSON.parse(localStorage.getItem(`linguaProgress:${username}`) || "{}");
+  } catch {
+    return {};
+  }
+}
+
+function saveUserProgress() {
+  if (!signedInUsername) return;
+  localStorage.setItem(`linguaProgress:${signedInUsername}`, JSON.stringify({
+    totalXp,
+    completedByLanguage,
+  }));
+}
+
+function getPlayerLevel() {
+  return Math.min(levelNames.length, Math.floor(totalXp / XP_PER_LEVEL) + 1);
+}
+
+function updateLevelDisplay() {
+  const level = getPlayerLevel();
+  const xpIntoLevel = totalXp % XP_PER_LEVEL;
+  const levelLabel = levelNames[level - 1];
+  levelBadge.textContent = `Level ${level}`;
+  levelName.textContent = levelLabel;
+  levelProgressText.textContent = `${xpIntoLevel} / ${XP_PER_LEVEL} XP`;
+  levelProgressBar.style.width = `${level === levelNames.length ? 100 : (xpIntoLevel / XP_PER_LEVEL) * 100}%`;
+  totalXpDisplay.textContent = `${totalXp} XP · Level ${level}`;
+  profileStatus.textContent = `Level ${level} · ${levelLabel}`;
+  profileName.textContent = signedInUsername || "Little explorer";
+}
 
 function currentLanguage() {
   return lessons[languageKey];
@@ -856,7 +932,7 @@ function renderLesson() {
   exerciseStep.textContent = String(sentenceIndex + 1).padStart(2, "0");
   translation.textContent = sentence.translation;
   lessonXp.textContent = `${currentChallengeXp} / ${sentence.words.length * 5 + 10} XP`;
-  totalXpDisplay.textContent = `${totalXp} XP`;
+  updateLevelDisplay();
   answerStreak.textContent = String(correctStreak);
   sidebarWordStreak.textContent = String(correctStreak);
   wordProgress.textContent = sentenceComplete
@@ -956,9 +1032,15 @@ function renderJourney() {
 }
 
 function updateChallengeScore(points) {
+  const previousLevel = getPlayerLevel();
   totalXp += points;
   currentChallengeXp += points;
-  totalXpDisplay.textContent = `${totalXp} XP`;
+  updateLevelDisplay();
+  saveUserProgress();
+  const newLevel = getPlayerLevel();
+  if (newLevel > previousLevel) {
+    showToast(`Level up! You're now Level ${newLevel}: ${levelNames[newLevel - 1]}.`);
+  }
   lessonXp.textContent = `${currentChallengeXp} / ${currentSentence().words.length * 5 + 10} XP`;
   answerStreak.textContent = String(correctStreak);
   sidebarWordStreak.textContent = String(correctStreak);
@@ -986,8 +1068,19 @@ function chooseWord(choice, button) {
   button.classList.add("correct");
   feedback.className = "feedback success";
   feedback.textContent = "You found it! +XP — the path opens up…";
+
+  const activeTile = sentenceTrack.querySelector(".track-step.active");
+  if (activeTile) {
+    activeTile.classList.add("tile-landing");
+    const character = document.createElement("span");
+    character.className = "tile-character";
+    character.setAttribute("aria-hidden", "true");
+    character.textContent = "🐥";
+    activeTile.append(character);
+  }
+
   wordIndex += 1;
-  window.setTimeout(renderLesson, 420);
+  window.setTimeout(renderLesson, 520);
 }
 
 function showSentenceComplete() {
@@ -1024,6 +1117,7 @@ function advanceLesson() {
   currentChallengeXp = 0;
   challengeClean = true;
   hintUsed = false;
+  saveUserProgress();
   renderLesson();
   if (allChallengesComplete) {
     showToast(`Amazing! You finished all ${challengeCount} challenges and earned ${totalXp} XP.`);
@@ -1162,6 +1256,17 @@ document.addEventListener("click", (event) => {
 });
 
 function unlockWebsite() {
+  const progress = getUserProgress(signedInUsername);
+  totalXp = Number(progress.totalXp) || 0;
+  if (progress.completedByLanguage) {
+    Object.keys(completedByLanguage).forEach((key) => {
+      completedByLanguage[key] = Number(progress.completedByLanguage[key]) || 0;
+    });
+  }
+  currentChallengeXp = 0;
+  wordIndex = 0;
+  sentenceIndex = 0;
+  updateLevelDisplay();
   appShell.hidden = false;
   appShell.inert = true;
   appShell.setAttribute("aria-hidden", "true");
@@ -1182,6 +1287,7 @@ function unlockWebsite() {
 function lockWebsite() {
   window.clearTimeout(unlockTimer);
   accountDialog.close();
+  signedInUsername = "";
   accountUsername.textContent = "linggua";
   appShell.hidden = true;
   appShell.inert = true;
@@ -1198,10 +1304,39 @@ function lockWebsite() {
 loginForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const username = loginUsername.value.trim();
-  const account = demoAccounts.find(
+  const password = loginPassword.value;
+  const registeredAccounts = getRegisteredAccounts();
+
+  if (registerMode) {
+    if (username.length < 3) {
+      loginError.textContent = "Choose a username with at least 3 characters.";
+      loginUsername.focus();
+      return;
+    }
+    if (password.length < 4) {
+      loginError.textContent = "Choose a password with at least 4 characters.";
+      loginPassword.focus();
+      return;
+    }
+    if ([...demoAccounts, ...registeredAccounts].some((account) => account.username.toLowerCase() === username.toLowerCase())) {
+      loginError.textContent = "That username is already taken.";
+      loginUsername.focus();
+      return;
+    }
+    registeredAccounts.push({ username, password });
+    saveRegisteredAccounts(registeredAccounts);
+    signedInUsername = username;
+    accountUsername.textContent = username;
+    loginError.textContent = "";
+    unlockWebsite();
+    return;
+  }
+
+  const account = [...demoAccounts, ...registeredAccounts].find(
     (candidate) => candidate.username === username && candidate.password === loginPassword.value,
   );
   if (account) {
+    signedInUsername = account.username;
     accountUsername.textContent = account.username;
     loginError.textContent = "";
     unlockWebsite();
@@ -1213,6 +1348,39 @@ loginForm.addEventListener("submit", (event) => {
   void loginCard.offsetWidth;
   loginCard.classList.add("login-shake");
   loginPassword.focus();
+});
+
+loginSwitch.addEventListener("click", () => {
+  registerMode = !registerMode;
+  loginTitle.innerHTML = registerMode
+    ? "Join the<br /><span>adventure!</span>"
+    : "Welcome back,<br /><span>explorer!</span>";
+  loginIntro.textContent = registerMode
+    ? "Create a local account to save your XP and level."
+    : "Log in first, then pick a language and start exploring.";
+  loginSubmitLabel.textContent = registerMode ? "Create account" : "Log in";
+  loginSwitch.textContent = registerMode
+    ? "Already have an account? Log in"
+    : "New explorer? Create an account";
+  document.querySelector(".demo-credentials").hidden = registerMode;
+  loginError.textContent = "";
+  loginUsername.focus();
+});
+
+function applyTheme(theme) {
+  document.body.dataset.theme = theme;
+  const isDark = theme === "dark";
+  themeToggle.querySelector("span").textContent = isDark ? "☀️" : "🌙";
+  themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+  localStorage.setItem("linguaTheme", theme);
+}
+
+const savedTheme = localStorage.getItem("linguaTheme");
+const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+applyTheme(savedTheme || preferredTheme);
+
+themeToggle.addEventListener("click", () => {
+  applyTheme(document.body.dataset.theme === "dark" ? "light" : "dark");
 });
 
 document.querySelector(".profile-button").addEventListener("click", () => {
