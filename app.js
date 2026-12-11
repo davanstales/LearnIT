@@ -405,6 +405,66 @@ const lessons = {
       },
     ],
   },
+  filipino: {
+    name: "Filipino",
+    flag: "🇵🇭",
+    title: "A morning in Manila",
+    unit: "UNIT 01",
+    chapter: "A NEW BEGINNING",
+    challengeTitles: ["Order a coffee", "Find the plaza", "Meet the park dog", "Talk about the weather", "Find the train station"],
+    sentences: [
+      {
+        words: [
+          { answer: "Gusto", choices: ["Gusto", "May", "Nakikita"], hint: "This means “want” or “would like.”" },
+          { answer: "ko", choices: ["ko", "mo", "nila"], hint: "This word means “I” or “my” in this phrase." },
+          { answer: "ng", choices: ["ng", "sa", "ang"], hint: "This small connector introduces the thing you want." },
+          { answer: "kape,", choices: ["kape,", "tsaa,", "juice,"], hint: "A little morning pick-me-up." },
+          { answer: "pakiusap.", choices: ["pakiusap.", "salamat.", "kamusta."], hint: "This means “please.”" },
+        ],
+        translation: "I would like a coffee, please.",
+      },
+      {
+        words: [
+          { answer: "Ang", choices: ["Ang", "Sa", "Ng"], hint: "This word marks the subject of the sentence." },
+          { answer: "plasa", choices: ["plasa", "kalsada", "bahay"], hint: "A town square where people gather." },
+          { answer: "ay", choices: ["ay", "ang", "na"], hint: "This is a linking word in Filipino." },
+          { answer: "malapit", choices: ["malapit", "malayo", "maganda"], hint: "The opposite of far away." },
+          { answer: "lang.", choices: ["lang.", "rin.", "din."], hint: "This small word means “only”." },
+        ],
+        translation: "The square is very close.",
+      },
+      {
+        words: [
+          { answer: "Ang", choices: ["Ang", "Si", "Sa"], hint: "This word introduces the subject." },
+          { answer: "aso", choices: ["aso", "pusa", "ibon"], hint: "A friendly animal that barks." },
+          { answer: "ay", choices: ["ay", "na", "ng"], hint: "This linking word comes between the subject and description." },
+          { answer: "naglalakad", choices: ["naglalakad", "natutulog", "kumakain"], hint: "This means “walking.”" },
+          { answer: "sa", choices: ["sa", "ng", "ang"], hint: "This word means “at” or “in.”" },
+          { answer: "parke.", choices: ["parke.", "tindahan.", "estasyon."], hint: "A green place to play outside." },
+        ],
+        translation: "The dog is walking in the park.",
+      },
+      {
+        words: [
+          { answer: "Ngayon,", choices: ["Ngayon,", "Kahapon,", "Bukas,"], hint: "This means “today.”" },
+          { answer: "maaraw", choices: ["maaraw", "maulan", "malamig"], hint: "This means “sunny.”" },
+          { answer: "ang", choices: ["ang", "sa", "ng"], hint: "This marks the subject of the sentence." },
+          { answer: "panahon.", choices: ["panahon.", "gabi.", "tubig."], hint: "This word means “weather.”" },
+        ],
+        translation: "The weather is sunny today.",
+      },
+      {
+        words: [
+          { answer: "Nasaan", choices: ["Nasaan", "Kailan", "Sino"], hint: "This question word means “where.”" },
+          { answer: "ang", choices: ["ang", "ng", "sa"], hint: "This marks the noun being asked about." },
+          { answer: "estasyon", choices: ["estasyon", "plasa", "tindahan"], hint: "A place where trains arrive and leave." },
+          { answer: "ng", choices: ["ng", "sa", "na"], hint: "This small word links “station” and “train.”" },
+          { answer: "tren?", choices: ["tren?", "parke?", "kape?"], hint: "This vehicle travels on railway tracks." },
+        ],
+        translation: "Where is the train station?",
+      },
+    ],
+  },
   mandarin: {
     name: "Mandarin Chinese",
     flag: "🇨🇳",
@@ -461,6 +521,230 @@ const lessons = {
   },
 };
 
+const extraChallenges = {
+  spanish: [
+    {
+      title: "Order lunch",
+      sentence: {
+        words: [
+          { answer: "Quisiera", choices: ["Quisiera", "Voy", "Tengo"], hint: "A polite way to say “I would like.”" },
+          { answer: "una", choices: ["una", "un", "los"], hint: "Use this feminine word for “a.”" },
+          { answer: "ensalada.", choices: ["ensalada.", "sopa.", "tarta."], hint: "A bowl of fresh vegetables." },
+        ],
+        translation: "I would like a salad.",
+      },
+    },
+    {
+      title: "Say hello",
+      sentence: {
+        words: [
+          { answer: "Buenos", choices: ["Buenos", "Buenas", "Muchos"], hint: "Use this masculine greeting." },
+          { answer: "días,", choices: ["días,", "noches,", "tardes,"], hint: "This means “days.”" },
+          { answer: "amigo.", choices: ["amigo.", "amiga.", "gracias."], hint: "This means “friend.”" },
+        ],
+        translation: "Good morning, friend.",
+      },
+    },
+  ],
+  french: [
+    {
+      title: "Order lunch",
+      sentence: {
+        words: [
+          { answer: "Je", choices: ["Je", "Tu", "Nous"], hint: "This means “I.”" },
+          { answer: "voudrais", choices: ["voudrais", "mange", "vois"], hint: "A polite way to say “would like.”" },
+          { answer: "une", choices: ["une", "un", "des"], hint: "Use this feminine word for “a.”" },
+          { answer: "salade.", choices: ["salade.", "soupe.", "pizza."], hint: "A dish of fresh vegetables." },
+        ],
+        translation: "I would like a salad.",
+      },
+    },
+    {
+      title: "Say hello",
+      sentence: {
+        words: [
+          { answer: "Bonjour,", choices: ["Bonjour,", "Bonsoir,", "Salut,"], hint: "This means “hello” or “good morning.”" },
+          { answer: "mon", choices: ["mon", "ma", "mes"], hint: "This masculine word means “my.”" },
+          { answer: "ami!", choices: ["ami!", "amie!", "chat!"], hint: "This means “friend.”" },
+        ],
+        translation: "Hello, my friend!",
+      },
+    },
+  ],
+  german: [
+    {
+      title: "Order lunch",
+      sentence: {
+        words: [
+          { answer: "Ich", choices: ["Ich", "Du", "Wir"], hint: "This means “I.”" },
+          { answer: "möchte", choices: ["möchte", "habe", "bin"], hint: "A polite way to say “would like.”" },
+          { answer: "einen", choices: ["einen", "eine", "ein"], hint: "Use this masculine form for “a.”" },
+          { answer: "Salat.", choices: ["Salat.", "Saft.", "Kuchen."], hint: "A dish of fresh vegetables." },
+        ],
+        translation: "I would like a salad.",
+      },
+    },
+    {
+      title: "Say hello",
+      sentence: {
+        words: [
+          { answer: "Guten", choices: ["Guten", "Gute", "Gutes"], hint: "Use this form with a masculine greeting." },
+          { answer: "Tag,", choices: ["Tag,", "Abend,", "Nacht,"], hint: "This means “day.”" },
+          { answer: "Freund!", choices: ["Freund!", "Freundin!", "Danke!"], hint: "This means “friend.”" },
+        ],
+        translation: "Good day, friend!",
+      },
+    },
+  ],
+  italian: [
+    {
+      title: "Order lunch",
+      sentence: {
+        words: [
+          { answer: "Vorrei", choices: ["Vorrei", "Sono", "Vado"], hint: "A polite way to say “I would like.”" },
+          { answer: "un'", choices: ["un'", "un", "una"], hint: "Use this shortened form before a vowel." },
+          { answer: "insalata.", choices: ["insalata.", "pizza.", "pasta."], hint: "A bowl of fresh vegetables." },
+        ],
+        translation: "I would like a salad.",
+      },
+    },
+    {
+      title: "Say hello",
+      sentence: {
+        words: [
+          { answer: "Buongiorno,", choices: ["Buongiorno,", "Buonasera,", "Arrivederci,"], hint: "This means “good morning.”" },
+          { answer: "amico!", choices: ["amico!", "amica!", "grazie!"], hint: "This means “friend.”" },
+        ],
+        translation: "Good morning, friend!",
+      },
+    },
+  ],
+  portuguese: [
+    {
+      title: "Order lunch",
+      sentence: {
+        words: [
+          { answer: "Quero", choices: ["Quero", "Tenho", "Vou"], hint: "This means “I want.”" },
+          { answer: "uma", choices: ["uma", "um", "os"], hint: "Use this feminine word for “a.”" },
+          { answer: "salada.", choices: ["salada.", "sopa.", "pizza."], hint: "A dish of fresh vegetables." },
+        ],
+        translation: "I want a salad.",
+      },
+    },
+    {
+      title: "Say hello",
+      sentence: {
+        words: [
+          { answer: "Bom", choices: ["Bom", "Boa", "Bons"], hint: "This masculine word means “good.”" },
+          { answer: "dia,", choices: ["dia,", "noite,", "tarde,"], hint: "This means “day.”" },
+          { answer: "amigo!", choices: ["amigo!", "amiga!", "obrigado!"], hint: "This means “friend.”" },
+        ],
+        translation: "Good morning, friend!",
+      },
+    },
+  ],
+  japanese: [
+    {
+      title: "Order lunch",
+      sentence: {
+        words: [
+          { answer: "サラダ", choices: ["サラダ", "ラーメン", "すし"], hint: "This means “salad.”" },
+          { answer: "を", choices: ["を", "は", "に"], hint: "This particle marks the object." },
+          { answer: "ください。", choices: ["ください。", "ありがと。", "さようなら。"], hint: "A polite request ending." },
+        ],
+        translation: "A salad, please.",
+      },
+    },
+    {
+      title: "Say hello",
+      sentence: {
+        words: [
+          { answer: "こんにちは、", choices: ["こんにちは、", "おはよう、", "こんばんは、"], hint: "This is a daytime greeting." },
+          { answer: "ともだち!", choices: ["ともだち!", "せんせい!", "ともだち?"], hint: "This means “friend.”" },
+        ],
+        translation: "Hello, friend!",
+      },
+    },
+  ],
+  korean: [
+    {
+      title: "Order lunch",
+      sentence: {
+        words: [
+          { answer: "샐러드", choices: ["샐러드", "라면", "수프"], hint: "This means “salad.”" },
+          { answer: "주세요.", choices: ["주세요.", "가세요.", "있어요."], hint: "This politely requests the item." },
+        ],
+        translation: "A salad, please.",
+      },
+    },
+    {
+      title: "Say hello",
+      sentence: {
+        words: [
+          { answer: "안녕하세요,", choices: ["안녕하세요,", "안녕히 가세요,", "고맙습니다,"], hint: "This is a polite greeting." },
+          { answer: "친구!", choices: ["친구!", "선생님!", "학생!"], hint: "This means “friend.”" },
+        ],
+        translation: "Hello, friend!",
+      },
+    },
+  ],
+  filipino: [
+    {
+      title: "Order lunch",
+      sentence: {
+        words: [
+          { answer: "Gusto", choices: ["Gusto", "May", "Wala"], hint: "This means “want” or “would like.”" },
+          { answer: "ko", choices: ["ko", "mo", "nila"], hint: "This means “I” in this phrase." },
+          { answer: "ng", choices: ["ng", "sa", "ang"], hint: "This small connector introduces the item." },
+          { answer: "salad.", choices: ["salad.", "sopas.", "tinapay."], hint: "A dish of fresh vegetables." },
+        ],
+        translation: "I would like a salad.",
+      },
+    },
+    {
+      title: "Say hello",
+      sentence: {
+        words: [
+          { answer: "Magandang", choices: ["Magandang", "Masayang", "Malungkot"], hint: "This means “beautiful” or “good.”" },
+          { answer: "umaga,", choices: ["umaga,", "gabi,", "hapon,"], hint: "This means “morning.”" },
+          { answer: "kaibigan!", choices: ["kaibigan!", "guro!", "kapitbahay!"], hint: "This means “friend.”" },
+        ],
+        translation: "Good morning, friend!",
+      },
+    },
+  ],
+  mandarin: [
+    {
+      title: "Order lunch",
+      sentence: {
+        words: [
+          { answer: "我要", choices: ["我要", "你要", "我有"], hint: "This means “I want.”" },
+          { answer: "一份", choices: ["一份", "一个", "一杯"], hint: "This means “one serving of.”" },
+          { answer: "沙拉。", choices: ["沙拉。", "汤。", "面条。"], hint: "A dish of fresh vegetables." },
+        ],
+        translation: "I want a serving of salad.",
+      },
+    },
+    {
+      title: "Say hello",
+      sentence: {
+        words: [
+          { answer: "朋友，", choices: ["朋友，", "老师，", "同学，"], hint: "This means “friend.”" },
+          { answer: "你好!", choices: ["你好!", "再见!", "谢谢!"], hint: "This is a common greeting." },
+        ],
+        translation: "Hello, friend!",
+      },
+    },
+  ],
+};
+
+Object.entries(extraChallenges).forEach(([languageKey, challenges]) => {
+  challenges.forEach((challenge) => {
+    lessons[languageKey].challengeTitles.push(challenge.title);
+    lessons[languageKey].sentences.push(challenge.sentence);
+  });
+});
+
 const languageTrigger = document.querySelector("#language-trigger");
 const languageMenu = document.querySelector("#language-menu");
 const languageFlag = document.querySelector("#language-flag");
@@ -515,7 +799,15 @@ let completedSentences = 0;
 const completedByLanguage = Object.fromEntries(
   Object.keys(lessons).map((key) => [key, 0]),
 );
-const challengeLevels = ["Warm-up", "Path finder", "Word explorer", "Sentence builder", "Language star"];
+const challengeLevels = [
+  "Warm-up",
+  "Path finder",
+  "Word explorer",
+  "Sentence builder",
+  "Language star",
+  "Bonus builder",
+  "Adventure master",
+];
 let totalXp = 0;
 let currentChallengeXp = 0;
 let correctStreak = 0;
@@ -533,6 +825,15 @@ function currentLanguage() {
 
 function currentSentence() {
   return currentLanguage().sentences[sentenceIndex];
+}
+
+function shuffledChoices(choices) {
+  const shuffled = [...choices];
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const randomIndex = Math.floor(Math.random() * (index + 1));
+    [shuffled[index], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[index]];
+  }
+  return shuffled;
 }
 
 function renderLesson() {
@@ -559,7 +860,7 @@ function renderLesson() {
   answerStreak.textContent = String(correctStreak);
   sidebarWordStreak.textContent = String(correctStreak);
   wordProgress.textContent = sentenceComplete
-    ? "SENTENCE COMPLETE"
+    ? "SENTENCE DONE"
     : `WORD ${wordIndex + 1} OF ${sentence.words.length}`;
   renderJourney();
 
@@ -594,7 +895,7 @@ function renderLesson() {
   feedback.className = "feedback";
   feedback.textContent = "";
   answerChoices.replaceChildren();
-  sentence.words[wordIndex].choices.forEach((choice) => {
+  shuffledChoices(sentence.words[wordIndex].choices).forEach((choice) => {
     const button = document.createElement("button");
     button.className = "choice-button";
     button.type = "button";
@@ -626,7 +927,7 @@ function renderJourney() {
     title.textContent = language.challengeTitles[index];
     const description = document.createElement("small");
     description.textContent = isComplete
-      ? `${sentence.words.length} words · completed`
+      ? `${sentence.words.length} words · done`
       : isCurrent
         ? `${sentence.words.length} words · you're here`
         : `${sentence.words.length} words · up next`;
@@ -696,14 +997,14 @@ function showSentenceComplete() {
   feedback.className = "feedback complete";
   const message = document.createElement("span");
   message.textContent = perfectBonus
-    ? "🌟 Perfect path! +10 bonus XP!"
-    : "🌟 Amazing! Challenge complete!";
+    ? "🌟 Perfect path! +10 bonus XP — done!"
+    : "🌟 Amazing! Challenge done!";
   const nextButton = document.createElement("button");
   nextButton.className = "continue-button";
   nextButton.type = "button";
   nextButton.textContent = sentenceIndex + 1 < currentLanguage().sentences.length
     ? "Next sentence →"
-    : "Practice again →";
+    : "Done →";
   nextButton.addEventListener("click", advanceLesson);
   feedback.append(message, nextButton);
 }
@@ -827,7 +1128,7 @@ document.querySelectorAll(".nav-item").forEach((item) => {
     } else if (item.dataset.view === "explore") {
       showToast("More language adventures are coming soon. Keep exploring!");
     } else if (item.dataset.view === "progress") {
-      showToast(`${totalXp} XP earned · ${correctAnswers} words found · ${completedSentences} challenges completed.`);
+      showToast(`${totalXp} XP earned · ${correctAnswers} words found · ${completedSentences} challenges done.`);
     }
   });
 });
@@ -835,7 +1136,7 @@ document.querySelectorAll(".nav-item").forEach((item) => {
 document.querySelector("#map-button").addEventListener("click", () => {
   const completed = completedByLanguage[languageKey];
   const total = currentLanguage().sentences.length;
-  showToast(`${completed} of ${total} ${currentLanguage().name} challenges complete. ${total - completed} to go!`);
+  showToast(`${completed} of ${total} ${currentLanguage().name} challenges done. ${total - completed} to go!`);
 });
 
 document.querySelector(".notification-button").addEventListener("click", () => {
